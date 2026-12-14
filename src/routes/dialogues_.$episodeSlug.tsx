@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, User } from "lucide-react";
 import { Eyebrow } from "@/components/site/editorial";
 import { EpisodeList } from "@/components/site/episode-list";
 import { TeaserCard, VideoFrame, YouTubeLink } from "@/components/site/episode-video";
@@ -164,7 +164,7 @@ function EpisodePage() {
             </h2>
           </div>
           <div className="min-w-0">
-            {guest.photo && (
+            {guest.photo ? (
               <img
                 src={guest.photo.url}
                 alt={guest.photo.alt}
@@ -173,6 +173,14 @@ function EpisodePage() {
                 loading="lazy"
                 className="mb-8 aspect-square w-40 object-cover"
               />
+            ) : (
+              <div
+                data-testid="guest-photo-placeholder"
+                aria-hidden="true"
+                className="mb-8 flex aspect-square w-40 items-center justify-center border border-border bg-muted text-muted-foreground"
+              >
+                <User className="size-14" strokeWidth={1} />
+              </div>
             )}
             <h3 className="border-t border-border pt-7 font-editorial text-4xl font-normal">
               {guest.name}
