@@ -26,9 +26,7 @@ jobs:
         run: bun scripts/export-assets.ts
       - name: Verify and prepare static pages
         run: |
-          for page in index.html about/index.html dialogues/index.html insights/index.html contact/index.html; do
-            test -s "dist/client/$page" || { echo "Missing prerendered page: $page"; exit 1; }
-          done
+          bun scripts/verify-pages.ts
           cp dist/client/index.html dist/client/404.html
           rm -f dist/client/_headers
           touch dist/client/.nojekyll

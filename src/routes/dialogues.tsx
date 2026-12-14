@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mic, Headphones, ArrowUpRight } from "lucide-react";
-import { ComingSoon, Eyebrow, PageHeading, TextLink, Pillars } from "@/components/site/editorial";
+import { Eyebrow, PageHeading, TextLink, Pillars } from "@/components/site/editorial";
+import { EpisodeList } from "@/components/site/episode-list";
+import { episodes } from "@/lib/episodes";
 import { pageHead, site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import conversation from "@/assets/conversation.webp.asset.json";
@@ -9,7 +11,7 @@ export const Route = createFileRoute("/dialogues")({
   head: () =>
     pageHead(
       "Ideafluence Dialogues | Conversations beyond the hype",
-      "Long-form conversations exploring real experiences, ideas, leadership, artificial intelligence and the world ahead. The flagship Ideafluence series is coming soon.",
+      "Long-form conversations exploring real experiences, ideas, leadership, artificial intelligence and the world ahead. Watch previews from the flagship Ideafluence series.",
     ),
 });
 function Dialogues() {
@@ -84,10 +86,7 @@ function Dialogues() {
       <section className="section site-width">
         <Eyebrow>Watch & listen</Eyebrow>
         <h2 className="section-title mt-6">The conversation starts here.</h2>
-        <ComingSoon
-          title="Our first dialogues are on their way."
-          description="Episodes, guests and conversations will appear here when the series launches."
-        />
+        <EpisodeList episodes={episodes} emptyText="Our first dialogues are on their way." />
         <div className="mt-6 flex flex-wrap gap-8 text-xs text-muted-foreground">
           <Button asChild variant="link" className="h-auto p-0 text-xs">
             <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">

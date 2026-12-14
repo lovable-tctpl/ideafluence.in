@@ -33,7 +33,7 @@ use the editor.
 
 ## Project architecture
 
-- Keep content in five TanStack leaf routes with a shared root shell; every page needs distinct metadata and consistent navigation.
+- Keep content in five TanStack leaf routes plus one episode route (dialogues_.$episodeSlug.tsx, a sibling of the Dialogues page, not a child) with a shared root shell; every page needs distinct metadata and consistent navigation.
 - Keep shared content, theme resolution and configurable contact destination in the browser-safe site module; no backend is needed for this static publication.
 - Theme preference is the only locally persisted state; initialize after hydration to keep server and browser markup consistent.
 - Use a configurable mailto contact destination and honest unconfigured states; never simulate delivery.
@@ -42,3 +42,5 @@ use the editor.
 - Hosting is GitHub Pages via .github/workflows/deploy-pages.yml; explicitly set Nitro output to dist/client in vite.config.ts and verify all five prerendered pages before upload, because external runners otherwise default to .output/public. Router uses trailingSlash "preserve" so subfolder prerender (/about/index.html) succeeds.
 - Run scripts/export-assets.ts after external builds to copy pointer media from the public Lovable asset host into matching static paths; GitHub Pages cannot serve Lovable's asset proxy, so validate content type and byte size before publishing.
 - Visitor tracking is Google Analytics started once from the root component effect via src/lib/analytics.ts; the public measurement ID lives in the site module with the connector env value taking precedence, because GitHub's runner has no Lovable env. Local and preview hosts are never tracked, and no manual page_view events are sent (GA4 counts route changes itself).
+- Episodes, guests and every video live only in src/lib/episodes.ts; a video renders only when its status is "public" and its YouTube link parses, so releasing one is a data edit. vite.config.ts and scripts/verify-pages.ts read that list to prerender and verify each episode page, so keep the file free of "@/" and import.meta imports.
+- Canonical and share URLs use site.url (the ideafluence.in custom domain on GitHub Pages) with a trailing slash, matching the prerendered folder paths.

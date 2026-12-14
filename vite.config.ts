@@ -8,6 +8,7 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { episodes } from "./src/lib/episodes";
 
 export default defineConfig({
   // Keep the static output path identical in Lovable and on GitHub's runner.
@@ -25,6 +26,8 @@ export default defineConfig({
       { path: "/dialogues" },
       { path: "/insights" },
       { path: "/contact" },
+      // Every episode in the central list gets its own static page.
+      ...episodes.map((episode) => ({ path: `/dialogues/${episode.slug}` })),
     ],
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

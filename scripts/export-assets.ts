@@ -14,7 +14,7 @@ export async function exportSiteAssets(
     const asset = JSON.parse(await readFile(join(pointerDirectory, file), "utf8"));
     if (
       typeof asset.url !== "string" ||
-      !/^\/__l5e\/assets-v1\/[a-f0-9-]+\/[a-zA-Z0-9_-]+\.(png|webp)$/.test(asset.url) ||
+      !/^\/__l5e\/assets-v1\/[a-f0-9-]+\/[a-zA-Z0-9_-]+\.(png|webp|jpg)$/.test(asset.url) ||
       typeof asset.content_type !== "string" ||
       typeof asset.size !== "number"
     ) throw new Error(`Invalid asset pointer: ${file}`);

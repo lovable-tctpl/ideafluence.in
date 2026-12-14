@@ -1,5 +1,6 @@
 export const site = {
   name: "Ideafluence",
+  url: "https://ideafluence.in",
   tagline: "Ideas. Intelligence. Influence.",
   contactEmail: "ideafluence@trilokcloud.in",
   linkedinUrl: "https://www.linkedin.com/company/ideafluence",

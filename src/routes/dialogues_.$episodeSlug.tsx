@@ -1,0 +1,303 @@
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Eyebrow } from "@/components/site/editorial";
+import { EpisodeList } from "@/components/site/episode-list";
+import { TeaserCard, VideoFrame, YouTubeLink } from "@/components/site/episode-video";
+import { Button } from "@/components/ui/button";
+import { episodes, findEpisode, playableVideoId, series, type Episode } from "@/lib/episodes";
+import { site } from "@/lib/site";
+
+function episodeHead(episode: Episode) {
+  const title = `${episode.title} | ${series.name}`;
+  const url = `${site.url}/dialogues/${episode.slug}/`;
+  const image = `${site.url}${episode.shareImage}`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: episode.metaDescription },
+      { property: "og:title", content: title },
+      { property: "og:description", content: episode.metaDescription },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: url },
+      { property: "og:image", content: image },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: image },
+    ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "PodcastEpisode",
+          name: episode.title,
+          description: episode.metaDescription,
+          url,
+          episodeNumber: Number(episode.number),
+          partOfSeries: {
+            "@type": "PodcastSeries",
+            name: series.name,
+            url: `${site.url}/dialogues/`,
+          },
+        }),
+      },
+    ],
+  };
+}
+
+export const Route = createFileRoute("/dialogues_/$episodeSlug")({
+  loader: ({ params }) => {
+    const episode = findEpisode(params.episodeSlug);
+    if (!episode) throw notFound();
+    return { episode };
+  },
+  head: ({ loaderData }) =>
+    loaderData
+      ? episodeHead(loaderData.episode)
+      : {
+          meta: [
+            { title: `Episode not found | ${series.name}` },
+            { name: "robots", content: "noindex" },
+          ],
+        },
+  component: EpisodePage,
+  notFoundComponent: () => (
+    <Missing title="This episode isn't here." text="It may have moved, or it hasn't been released." />
+  ),
+  errorComponent: ({ error }: ErrorComponentProps) => {
+    console.error(error);
+    return <Missing title="This episode didn't load." text="Please try again in a moment." />;
+  },
+});
+
+function Missing({ title, text }: { title: string; text: string }) {
+  return (
+    <section className="section site-width">
+      <h1 className="section-title">{title}</h1>
+      <p className="section-intro">{text}</p>
+      <Button asChild className="editorial-button mt-8">
+        <Link to="/dialogues">Back to Dialogues</Link>
+      </Button>
+    </section>
+  );
+}
+
+function EpisodePage() {
+  const { episode } = Route.useLoaderData();
+  const { guest, fullEpisode } = episode;
+  const fullEpisodeLive = playableVideoId(fullEpisode) !== null;
+  const otherEpisodes = episodes.filter((other) => other.slug !== episode.slug);
+  return (
+    <article>
+      <header className="band">
+        <div
+          className={`site-width grid items-center gap-12 py-14 md:py-20 ${guest.photo ? "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]" : ""}`}
+        >
+          <div className="fade-in min-w-0">
+            <Link
+              to="/dialogues"
+              className="inline-flex items-center gap-2 text-[11px] font-semibold text-paper/70 hover:text-paper"
+            >
+              <ArrowLeft className="size-3" aria-hidden="true" /> All Dialogues
+            </Link>
+            <p className="eyebrow mt-9 text-gold">{series.name}</p>
+            <p className="mt-4 text-[11px] font-semibold uppercase text-paper/70">
+              Episode {episode.number}
+            </p>
+            <h1 className="mt-6 max-w-4xl font-editorial text-[36px] font-normal leading-[1.12] md:text-[54px]">
+              {episode.title}
+            </h1>
+            <p className="mt-6 font-editorial text-xl text-gold md:text-2xl">
+              Featuring {guest.name}
+            </p>
+            <div className="prose mt-8 max-w-2xl">
+              {episode.description.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <p className="status mt-9 border border-paper/25 px-4 py-3 !text-[11px]">
+              {fullEpisodeLive ? "Full Episode. Available Now" : "Full Episode. Coming Soon"}
+            </p>
+          </div>
+          {guest.photo && (
+            <img
+              src={guest.photo.url}
+              alt={guest.photo.alt}
+              width={guest.photo.width}
+              height={guest.photo.height}
+              fetchPriority="high"
+              className="aspect-[4/5] w-full max-w-md object-cover"
+            />
+          )}
+        </div>
+      </header>
+
+      {fullEpisodeLive && (
+        <FullEpisode episode={episode} />
+      )}
+
+      <section className="section site-width" aria-labelledby="teasers-heading">
+        <Eyebrow>Watch the teasers</Eyebrow>
+        <h2 id="teasers-heading" className="section-title mt-6">
+          A Preview of the Conversation
+        </h2>
+        <p className="section-intro max-w-xl">
+          Explore some of the key questions and ideas from our conversation with {guest.name}.
+        </p>
+        <div className="mt-11 grid gap-x-9 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {episode.teasers.map((teaser, index) => (
+            <TeaserCard key={teaser.title} video={teaser} index={index} />
+          ))}
+        </div>
+      </section>
+
+      {!fullEpisodeLive && <FullEpisode episode={episode} />}
+
+      <section className="section site-width" aria-labelledby="guest-heading">
+        <div className="story-grid">
+          <div>
+            <Eyebrow>About the guest</Eyebrow>
+            <h2 id="guest-heading" className="section-title">
+              Meet Our Guest
+            </h2>
+          </div>
+          <div className="min-w-0">
+            {guest.photo && (
+              <img
+                src={guest.photo.url}
+                alt={guest.photo.alt}
+                width={guest.photo.width}
+                height={guest.photo.height}
+                loading="lazy"
+                className="mb-8 aspect-square w-40 object-cover"
+              />
+            )}
+            <h3 className="border-t border-border pt-7 font-editorial text-4xl font-normal">
+              {guest.name}
+            </h3>
+            {guest.biography && (
+              <div className="prose mt-6">
+                {guest.biography.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            )}
+            {guest.linkedinUrl && (
+              <Button variant="link" asChild className="mt-5 h-auto px-0 text-xs">
+                <a href={guest.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                  {guest.name} on LinkedIn <ArrowUpRight className="ml-1" aria-hidden="true" />
+                </a>
+              </Button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-border" aria-labelledby="themes-heading">
+        <div className="site-width">
+          <Eyebrow>What we discuss</Eyebrow>
+          <h2 id="themes-heading" className="section-title mt-6">
+            Key Themes from This Conversation
+          </h2>
+          <ol className="pillar-grid list-none p-0">
+            {episode.themes.map((theme, index) => (
+              <li key={theme} className="pillar">
+                <span className="pillar-number">0{index + 1}</span>
+                <span className="font-editorial text-[22px] leading-snug">{theme}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section band" aria-labelledby="series-heading">
+        <div className="site-width story-grid">
+          <div>
+            <Eyebrow>About {series.name}</Eyebrow>
+            <h2 id="series-heading" className="section-title">
+              {site.tagline}
+            </h2>
+          </div>
+          <div className="min-w-0">
+            <div className="prose">
+              {series.about.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-xs font-semibold">
+              {[
+                { label: "YouTube", url: site.youtubeUrl },
+                { label: "LinkedIn", url: site.linkedinUrl },
+              ].map((channel) => (
+                <a
+                  key={channel.label}
+                  href={channel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border-b border-gold pb-1 hover:text-gold"
+                >
+                  {channel.label} <ArrowUpRight className="size-3" aria-hidden="true" />
+                </a>
+              ))}
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 border-b border-gold pb-1 hover:text-gold"
+              >
+                Website <ArrowUpRight className="size-3" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section site-width" aria-labelledby="more-heading">
+        <Eyebrow>Explore more</Eyebrow>
+        <h2 id="more-heading" className="section-title mt-6">
+          More Conversations. More Perspectives.
+        </h2>
+        <EpisodeList episodes={otherEpisodes} />
+      </section>
+    </article>
+  );
+}
+
+function FullEpisode({ episode }: { episode: Episode }) {
+  const { fullEpisode, guest } = episode;
+  const live = playableVideoId(fullEpisode) !== null;
+  return (
+    <section className="section bg-secondary" aria-labelledby="full-episode-heading">
+      <div className="site-width">
+        <Eyebrow>Full episode</Eyebrow>
+        <h2 id="full-episode-heading" className="section-title mt-6">
+          Watch the Full Conversation
+        </h2>
+        {live ? (
+          <div className="mt-10 max-w-5xl">
+            <VideoFrame video={fullEpisode} eager />
+            <h3 className="mt-7 font-editorial text-3xl font-normal">{episode.title}</h3>
+            <p className="mt-3 text-[13px] text-muted-foreground">Featuring {guest.name}</p>
+            {fullEpisode.summary && (
+              <div className="prose mt-6 max-w-3xl">
+                {fullEpisode.summary.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            )}
+            <div className="mt-5">
+              <YouTubeLink video={fullEpisode} />
+            </div>
+          </div>
+        ) : (
+          <div className="coming-soon">
+            <div>
+              <h3>Coming Soon</h3>
+              <p>{fullEpisode.description}</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
