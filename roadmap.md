@@ -17,5 +17,5 @@
 - [x] Episode 001 page at /dialogues/episode-001-ai-in-bfsi with two public teasers, linked from Dialogues.
 - [x] Episode 001 guest photo: neutral placeholder shown by Sunil's choice; swaps to a real photo when guest.photo is set.
 - [ ] Episode 001 guest biography; awaits text from Sunil.
-- [ ] Ideafluence Dialogues podcast logo on the episode page; awaits the logo file.
+- [x] Ideafluence Dialogues podcast logo added to the episode page from Sunil's supplied artwork.
 - [ ] Episode 001 teaser 3 and full episode; await their YouTube links (set in src/lib/episodes.ts).

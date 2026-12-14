@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
-import { findEpisode, playableVideoId, youtubeId } from "@/lib/episodes";
+import { findEpisode, playableVideoId, series, youtubeId } from "@/lib/episodes";
 import { routeTree } from "@/routeTree.gen";
 
 const episode = findEpisode("episode-001-ai-in-bfsi")!;
@@ -37,6 +37,14 @@ describe("Episode 001 guest", () => {
     expect(episode.guest.name).toBe("Dr. Siddhartha Pappala");
     expect(episode.guest.biography).toBeNull();
     expect(episode.guest.linkedinUrl).toBeNull();
+  });
+});
+
+describe("Dialogues artwork", () => {
+  it("uses the supplied square podcast logo", () => {
+    expect(series.logo.url).toMatch(/^\/__l5e\/assets-v1\/.+\/dialogues-podcast\.png$/);
+    expect(series.logo.width).toBe(1254);
+    expect(series.logo.height).toBe(1254);
   });
 });
 

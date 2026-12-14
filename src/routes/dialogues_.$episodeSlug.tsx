@@ -64,7 +64,10 @@ export const Route = createFileRoute("/dialogues_/$episodeSlug")({
         },
   component: EpisodePage,
   notFoundComponent: () => (
-    <Missing title="This episode isn't here." text="It may have moved, or it hasn't been released." />
+    <Missing
+      title="This episode isn't here."
+      text="It may have moved, or it hasn't been released."
+    />
   ),
   errorComponent: ({ error }: ErrorComponentProps) => {
     console.error(error);
@@ -134,9 +137,7 @@ function EpisodePage() {
         </div>
       </header>
 
-      {fullEpisodeLive && (
-        <FullEpisode episode={episode} />
-      )}
+      {fullEpisodeLive && <FullEpisode episode={episode} />}
 
       <section className="section site-width" aria-labelledby="teasers-heading">
         <Eyebrow>Watch the teasers</Eyebrow>
@@ -229,6 +230,14 @@ function EpisodePage() {
             </h2>
           </div>
           <div className="min-w-0">
+            <img
+              src={series.logo.url}
+              alt="Ideafluence Podcast"
+              width={series.logo.width}
+              height={series.logo.height}
+              loading="lazy"
+              className="mb-9 w-40 md:w-48"
+            />
             <div className="prose">
               {series.about.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
