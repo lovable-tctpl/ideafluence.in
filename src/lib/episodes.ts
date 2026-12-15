@@ -54,7 +54,7 @@ export const episodes: Episode[] = [
         height: 1091,
       },
       biography: null,
-      linkedinUrl: null,
+      linkedinUrl: "https://www.linkedin.com/in/pappalas/",
     },
     description: [
       "Banking is entering a new phase of transformation. Artificial Intelligence is changing how financial institutions operate, how employees work and how customers experience banking.",

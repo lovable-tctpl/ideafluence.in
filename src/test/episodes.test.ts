@@ -39,10 +39,10 @@ describe("Episode 001 videos", () => {
 });
 
 describe("Episode 001 guest", () => {
-  it("shows only the supplied name, with no invented biography or profile", () => {
+  it("shows the supplied name and LinkedIn profile without an invented biography", () => {
     expect(episode.guest.name).toBe("Dr. Siddhartha Pappala");
     expect(episode.guest.biography).toBeNull();
-    expect(episode.guest.linkedinUrl).toBeNull();
+    expect(episode.guest.linkedinUrl).toBe("https://www.linkedin.com/in/pappalas/");
   });
 });
 

@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, User } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Linkedin, User } from "lucide-react";
 import { Eyebrow } from "@/components/site/editorial";
 import { EpisodeList } from "@/components/site/episode-list";
 import { TeaserCard, VideoFrame, YouTubeLink } from "@/components/site/episode-video";
@@ -137,6 +137,20 @@ function EpisodePage() {
               <figcaption className="mt-4 text-center text-[11px] font-semibold tracking-wide text-paper/70">
                 Our Guest | Episode {episode.number}
               </figcaption>
+              {guest.linkedinUrl && (
+                <div className="mt-2 text-center">
+                  <a
+                    href={guest.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-paper/80 underline decoration-paper/30 underline-offset-4 hover:text-gold"
+                  >
+                    <Linkedin className="size-4 shrink-0" aria-hidden="true" />
+                    Connect on LinkedIn
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              )}
             </figure>
           )}
         </div>
@@ -197,13 +211,6 @@ function EpisodePage() {
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-            )}
-            {guest.linkedinUrl && (
-              <Button variant="link" asChild className="mt-5 h-auto px-0 text-xs">
-                <a href={guest.linkedinUrl} target="_blank" rel="noopener noreferrer">
-                  {guest.name} on LinkedIn <ArrowUpRight className="ml-1" aria-hidden="true" />
-                </a>
-              </Button>
             )}
           </div>
         </div>
