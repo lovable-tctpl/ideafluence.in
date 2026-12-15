@@ -15,7 +15,7 @@
 - [ ] Header mark awaits a true vector or larger PNG; supplied file is a 232x195 JPEG inside an SVG, softer than the current board crops.
 - [x] Add Google Analytics visitor tracking (visits, geography, devices, sources) for the public site; previews and local runs excluded.
 - [x] Episode 001 page at /dialogues/episode-001-ai-in-bfsi with two public teasers, linked from Dialogues.
-- [x] Episode 001 guest photo: neutral placeholder shown by Sunil's choice; swaps to a real photo when guest.photo is set.
+- [x] Episode 001 official guest photograph added beside the introduction with caption; original appearance and proportions preserved.
 - [x] Episode 001 guest biography: left out by Sunil's instruction for now.
 - [x] Ideafluence Dialogues podcast logo added to the episode page from Sunil's supplied artwork.
 - [x] Episode 001 teaser 3 live; sections titled "Episode Teasers" and "Watch the Full Episode".

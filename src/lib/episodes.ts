@@ -3,6 +3,7 @@
 // Relative imports only: vite.config.ts reads this file to prerender every episode page.
 import shareImage from "../assets/dialogues-share.jpg.asset.json";
 import podcastLogo from "../assets/dialogues-podcast.png.asset.json";
+import guestPhoto from "../assets/dr-siddhartha-pappala-episode-001.jpg.asset.json";
 
 export type VideoStatus = "public" | "pending";
 export type EpisodeVideo = {
@@ -46,7 +47,12 @@ export const episodes: Episode[] = [
     title: "AI in BFSI: From Digital Transformation to Intelligent Banking",
     guest: {
       name: "Dr. Siddhartha Pappala",
-      photo: null,
+      photo: {
+        url: guestPhoto.url,
+        alt: "Dr. Siddhartha Pappala, guest on Ideafluence Dialogues Episode 001",
+        width: 864,
+        height: 1091,
+      },
       biography: null,
       linkedinUrl: null,
     },

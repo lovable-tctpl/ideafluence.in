@@ -96,7 +96,7 @@ function EpisodePage() {
     <article>
       <header className="band">
         <div
-          className={`site-width grid items-center gap-12 py-14 md:py-20 ${guest.photo ? "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]" : ""}`}
+          className={`site-width grid items-center gap-12 py-14 md:py-20 ${guest.photo ? "lg:grid-cols-[minmax(0,1fr)_320px]" : ""}`}
         >
           <div className="fade-in min-w-0">
             <Link
@@ -125,14 +125,19 @@ function EpisodePage() {
             </p>
           </div>
           {guest.photo && (
-            <img
-              src={guest.photo.url}
-              alt={guest.photo.alt}
-              width={guest.photo.width}
-              height={guest.photo.height}
-              fetchPriority="high"
-              className="aspect-[4/5] w-full max-w-md object-cover"
-            />
+            <figure className="w-full max-w-[240px] justify-self-center md:max-w-[280px] lg:max-w-[320px]">
+              <img
+                src={guest.photo.url}
+                alt={guest.photo.alt}
+                width={guest.photo.width}
+                height={guest.photo.height}
+                fetchPriority="high"
+                className="h-auto w-full"
+              />
+              <figcaption className="mt-4 text-center text-[11px] font-semibold tracking-wide text-paper/70">
+                Our Guest | Episode {episode.number}
+              </figcaption>
+            </figure>
           )}
         </div>
       </header>
@@ -172,7 +177,7 @@ function EpisodePage() {
                 width={guest.photo.width}
                 height={guest.photo.height}
                 loading="lazy"
-                className="mb-8 aspect-square w-40 object-cover"
+                className="mb-8 h-auto w-40"
               />
             ) : (
               <div
