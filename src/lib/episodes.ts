@@ -66,7 +66,7 @@ export const episodes: Episode[] = [
         status: "public",
       },
       {
-        title: "Generative AI Answers. Agentic AI Acts.",
+        title: "What Is Agentic AI in Banking?",
         description:
           "What is the difference between Generative AI and Agentic AI? Discover how an AI system can move beyond answering questions to executing multi-step banking workflows.",
         youtubeUrl: "https://youtu.be/JLsHGzLcLwk",
@@ -76,8 +76,8 @@ export const episodes: Episode[] = [
         title: "Can AI Make Banking More Human?",
         description:
           "If AI takes over routine work, can banking employees spend more time understanding customers and helping them?",
-        youtubeUrl: null,
-        status: "pending",
+        youtubeUrl: "https://youtu.be/cYtf40tYwOI",
+        status: "public",
       },
     ],
     fullEpisode: {

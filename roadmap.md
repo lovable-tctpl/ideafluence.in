@@ -16,6 +16,7 @@
 - [x] Add Google Analytics visitor tracking (visits, geography, devices, sources) for the public site; previews and local runs excluded.
 - [x] Episode 001 page at /dialogues/episode-001-ai-in-bfsi with two public teasers, linked from Dialogues.
 - [x] Episode 001 guest photo: neutral placeholder shown by Sunil's choice; swaps to a real photo when guest.photo is set.
-- [ ] Episode 001 guest biography; awaits text from Sunil.
+- [x] Episode 001 guest biography: left out by Sunil's instruction for now.
 - [x] Ideafluence Dialogues podcast logo added to the episode page from Sunil's supplied artwork.
-- [ ] Episode 001 teaser 3 and full episode; await their YouTube links (set in src/lib/episodes.ts).
+- [x] Episode 001 teaser 3 live; sections titled "Episode Teasers" and "Watch the Full Episode".
+- [ ] Episode 001 full episode; awaits its YouTube link (set in src/lib/episodes.ts).

@@ -11,8 +11,14 @@ describe("Episode 001 videos", () => {
     expect(playableVideoId(episode.teasers[0]!)).toBe("a8ItxtF4mPY"));
   it("embeds teaser 2 with the supplied video ID", () =>
     expect(playableVideoId(episode.teasers[1]!)).toBe("JLsHGzLcLwk"));
-  it("shows teaser 3 as a placeholder until its link is supplied", () =>
-    expect(playableVideoId(episode.teasers[2]!)).toBeNull());
+  it("embeds teaser 3 with the supplied video ID", () =>
+    expect(playableVideoId(episode.teasers[2]!)).toBe("cYtf40tYwOI"));
+  it("uses the supplied teaser titles", () =>
+    expect(episode.teasers.map((teaser) => teaser.title)).toEqual([
+      "Will AI Change the First Rung of a Banking Career?",
+      "What Is Agentic AI in Banking?",
+      "Can AI Make Banking More Human?",
+    ]));
   it("keeps the full episode unpublished", () =>
     expect(playableVideoId(episode.fullEpisode)).toBeNull());
   it("never exposes a video that is not marked public, even with a link", () =>

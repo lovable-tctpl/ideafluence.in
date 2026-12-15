@@ -140,9 +140,9 @@ function EpisodePage() {
       {fullEpisodeLive && <FullEpisode episode={episode} />}
 
       <section className="section site-width" aria-labelledby="teasers-heading">
-        <Eyebrow>Watch the teasers</Eyebrow>
+        <Eyebrow>A preview of the conversation</Eyebrow>
         <h2 id="teasers-heading" className="section-title mt-6">
-          A Preview of the Conversation
+          Episode Teasers
         </h2>
         <p className="section-intro max-w-xl">
           Explore some of the key questions and ideas from our conversation with {guest.name}.
@@ -288,7 +288,7 @@ function FullEpisode({ episode }: { episode: Episode }) {
       <div className="site-width">
         <Eyebrow>Full episode</Eyebrow>
         <h2 id="full-episode-heading" className="section-title mt-6">
-          Watch the Full Conversation
+          Watch the Full Episode
         </h2>
         {live ? (
           <div className="mt-10 max-w-5xl">
