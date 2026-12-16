@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contactHref, resolveTheme, site } from "@/lib/site";
+import { contactHref, pageHead, pageUrl, resolveTheme, site } from "@/lib/site";
 import { shouldTrackHost } from "@/lib/analytics";
 describe("Official social destinations", () => {
   it("uses the supplied LinkedIn company page", () =>
@@ -52,7 +52,6 @@ describe("Static contact", () => {
   });
 });
 
-
 describe("visitor tracking", () => {
   it("counts visits on the public website", () => {
     expect(shouldTrackHost("ideafluence.in")).toBe(true);
@@ -65,5 +64,34 @@ describe("visitor tracking", () => {
   });
   it("has a Google Analytics measurement ID for independent builds", () => {
     expect(site.analyticsMeasurementId).toMatch(/^G-[A-Z0-9]+$/);
+  });
+});
+
+describe("page addresses for search engines", () => {
+  it("uses the ideafluence.in address with a trailing slash for every page", () => {
+    expect(pageUrl("/")).toBe("https://ideafluence.in/");
+    expect(pageUrl("/about")).toBe("https://ideafluence.in/about/");
+    expect(pageUrl("/dialogues/episode-001-ai-in-bfsi/")).toBe(
+      "https://ideafluence.in/dialogues/episode-001-ai-in-bfsi/",
+    );
+  });
+  it("names each page's own address as its canonical and sharing address", () => {
+    const head = pageHead("Title", "Description", "/contact");
+    expect(head.links).toEqual([{ rel: "canonical", href: "https://ideafluence.in/contact/" }]);
+    expect(head.meta).toContainEqual({
+      property: "og:url",
+      content: "https://ideafluence.in/contact/",
+    });
+  });
+  it("adds a share picture only when the page supplies one", () => {
+    const without = pageHead("Title", "Description", "/insights");
+    expect(without.meta.some((tag) => "property" in tag && tag.property === "og:image")).toBe(
+      false,
+    );
+    const withImage = pageHead("Title", "Description", "/about", "/__l5e/assets-v1/x/share.jpg");
+    expect(withImage.meta).toContainEqual({
+      property: "og:image",
+      content: "https://ideafluence.in/__l5e/assets-v1/x/share.jpg",
+    });
   });
 });

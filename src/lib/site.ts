@@ -52,7 +52,18 @@ export const principles = [
   "Perspectives over prescriptions.",
   "Experience over speculation.",
 ];
-export function pageHead(title: string, description: string) {
+/** The one public address of a page: the custom domain plus a trailing-slash path. */
+export function pageUrl(path: string) {
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  return clean ? `${site.url}/${clean}/` : `${site.url}/`;
+}
+/**
+ * Search and sharing details for a page. `shareImage` is the 1200x630 rendition of a picture
+ * the page itself shows; pages without a picture leave it out.
+ */
+export function pageHead(title: string, description: string, path: string, shareImage?: string) {
+  const url = pageUrl(path);
+  const image = shareImage ? `${site.url}${shareImage}` : null;
   return {
     meta: [
       { title },
@@ -60,8 +71,18 @@ export function pageHead(title: string, description: string) {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: url },
+      { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
+      ...(image
+        ? [
+            { property: "og:image", content: image },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { name: "twitter:image", content: image },
+          ]
+        : []),
     ],
+    links: [{ rel: "canonical", href: url }],
   };
 }
 export type Theme = "light" | "dark";

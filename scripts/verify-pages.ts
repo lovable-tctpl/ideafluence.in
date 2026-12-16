@@ -23,6 +23,14 @@ for (const page of pages) {
     console.error(`Missing prerendered page: ${page}`);
     process.exit(1);
   }
+  // Every page must name its own ideafluence.in address exactly once for search engines.
+  const address = `https://ideafluence.in/${page.replace(/index\.html$/, "")}`;
+  const html = readFileSync(join(output, page), "utf8");
+  const canonicals = html.match(/<link rel="canonical"[^>]*>/g) ?? [];
+  if (canonicals.length !== 1 || !canonicals[0]!.includes(`href="${address}"`)) {
+    console.error(`Wrong or missing canonical address on ${page}; expected ${address}`);
+    process.exit(1);
+  }
 }
 const sitemap = (() => {
   try {

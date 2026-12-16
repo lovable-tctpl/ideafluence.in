@@ -2,18 +2,39 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mic, Headphones, ArrowUpRight } from "lucide-react";
 import { Eyebrow, PageHeading, TextLink, Pillars } from "@/components/site/editorial";
 import { EpisodeList } from "@/components/site/episode-list";
-import { episodes } from "@/lib/episodes";
-import { pageHead, site } from "@/lib/site";
+import { episodes, series } from "@/lib/episodes";
+import { pageHead, pageUrl, site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import conversation from "@/assets/conversation.webp.asset.json";
+import shareImage from "@/assets/conversation-share.jpg.asset.json";
+
+const dialoguesDescription =
+  "Long-form conversations exploring real experiences, ideas, leadership, artificial intelligence and the world ahead. Watch previews from the flagship Ideafluence series.";
 export const Route = createFileRoute("/dialogues")({
   staticData: { sitemap: true },
   component: Dialogues,
-  head: () =>
-    pageHead(
+  head: () => ({
+    ...pageHead(
       "Ideafluence Dialogues | Conversations beyond the hype",
-      "Long-form conversations exploring real experiences, ideas, leadership, artificial intelligence and the world ahead. Watch previews from the flagship Ideafluence series.",
+      dialoguesDescription,
+      "/dialogues",
+      shareImage.url,
     ),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "PodcastSeries",
+          name: series.name,
+          description: dialoguesDescription,
+          url: pageUrl("/dialogues"),
+          image: `${site.url}${series.artwork.url}`,
+          publisher: { "@type": "Organization", name: site.name, url: pageUrl("/") },
+        }),
+      },
+    ],
+  }),
 });
 function Dialogues() {
   return (
@@ -28,6 +49,9 @@ function Dialogues() {
           <img
             src={conversation.url}
             alt="Two chairs and microphones prepared for a thoughtful long-form conversation"
+            width={1448}
+            height={1086}
+            fetchPriority="high"
           />
           <div className="feature-caption">
             <span className="status">Coming soon</span>

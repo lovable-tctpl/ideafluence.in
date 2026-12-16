@@ -5,11 +5,11 @@ import { EpisodeList } from "@/components/site/episode-list";
 import { TeaserCard, VideoFrame, YouTubeLink } from "@/components/site/episode-video";
 import { Button } from "@/components/ui/button";
 import { episodes, findEpisode, playableVideoId, series, type Episode } from "@/lib/episodes";
-import { site } from "@/lib/site";
+import { pageUrl, site } from "@/lib/site";
 
 function episodeHead(episode: Episode) {
   const title = `${episode.title} | ${series.name}`;
-  const url = `${site.url}/dialogues/${episode.slug}/`;
+  const url = pageUrl(`/dialogues/${episode.slug}`);
   const image = `${site.url}${episode.shareImage}`;
   return {
     meta: [
@@ -35,12 +35,26 @@ function episodeHead(episode: Episode) {
           name: episode.title,
           description: episode.metaDescription,
           url,
+          image,
           episodeNumber: Number(episode.number),
           partOfSeries: {
             "@type": "PodcastSeries",
             name: series.name,
-            url: `${site.url}/dialogues/`,
+            url: pageUrl("/dialogues"),
           },
+          publisher: { "@type": "Organization", name: site.name, url: pageUrl("/") },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: site.name, item: pageUrl("/") },
+            { "@type": "ListItem", position: 2, name: series.name, item: pageUrl("/dialogues") },
+            { "@type": "ListItem", position: 3, name: episode.title, item: url },
+          ],
         }),
       },
     ],

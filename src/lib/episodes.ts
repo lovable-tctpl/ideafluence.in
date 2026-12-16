@@ -2,7 +2,8 @@
 // To release a video: set its youtubeUrl and change status to "public". Nothing else changes.
 // Relative imports only: vite.config.ts reads this file to prerender every episode page.
 import shareImage from "../assets/dialogues-share.jpg.asset.json";
-import podcastLogo from "../assets/dialogues-podcast.png.asset.json";
+import podcastArtwork from "../assets/dialogues-podcast.png.asset.json";
+import podcastLogo from "../assets/dialogues-podcast-512.webp.asset.json";
 import guestPhoto from "../assets/dr-siddhartha-pappala-episode-001.jpg.asset.json";
 
 export type VideoStatus = "public" | "pending";
@@ -33,7 +34,9 @@ export type Episode = {
 
 export const series = {
   name: "Ideafluence Dialogues",
-  logo: { url: podcastLogo.url, width: 1254, height: 1254 },
+  // Supplied artwork at full size for search engines; the page shows a lighter copy of it.
+  artwork: { url: podcastArtwork.url, width: 1254, height: 1254 },
+  logo: { url: podcastLogo.url, width: 512, height: 512 },
   about: [
     "Ideafluence Dialogues brings together experienced professionals, business leaders, technologists and innovators to explore ideas shaping industries and the future.",
     "Through meaningful conversations, we aim to make complex developments easier to understand and bring practical perspectives to important business and technology questions.",

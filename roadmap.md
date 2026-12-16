@@ -21,3 +21,9 @@
 - [x] Episode 001 teaser 3 live; sections titled "Episode Teasers" and "Watch the Full Episode".
 - [ ] Episode 001 full episode; awaits its YouTube link (set in src/lib/episodes.ts).
 - [x] Publish a static sitemap covering all public pages and reference it from robots.txt.
+- [x] SEO: every page names its own ideafluence.in address (canonical and sharing); Home, About and Dialogues have share pictures; Organization, WebSite, PodcastSeries, PodcastEpisode and breadcrumb details added.
+- [x] SEO: lighter podcast logo on the episode page, picture dimensions and font preconnect for speed.
+- [ ] SEO: Google Search Console; awaits Sunil connecting it (verify ideafluence.in, submit sitemap, check indexing).
+- [ ] SEO: video details for the teasers; await each video's YouTube publish date, which could not be read automatically.
+- [ ] SEO: share pictures for Insights and Contact; these pages show no picture, so they await an approved image.
+- [ ] SEO: search topics and more content; awaits Sunil's choice of target searches, real Insights articles and further episodes.

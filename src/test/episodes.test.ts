@@ -47,10 +47,14 @@ describe("Episode 001 guest", () => {
 });
 
 describe("Dialogues artwork", () => {
-  it("uses the supplied square podcast logo", () => {
-    expect(series.logo.url).toMatch(/^\/__l5e\/assets-v1\/.+\/dialogues-podcast\.png$/);
-    expect(series.logo.width).toBe(1254);
-    expect(series.logo.height).toBe(1254);
+  it("keeps the supplied square podcast logo at full size for search engines", () => {
+    expect(series.artwork.url).toMatch(/^\/__l5e\/assets-v1\/.+\/dialogues-podcast\.png$/);
+    expect(series.artwork.width).toBe(1254);
+    expect(series.artwork.height).toBe(1254);
+  });
+  it("shows a lighter square copy of the same logo on the page", () => {
+    expect(series.logo.url).toMatch(/^\/__l5e\/assets-v1\/.+\/dialogues-podcast-512\.webp$/);
+    expect(series.logo.width).toBe(series.logo.height);
   });
 });
 

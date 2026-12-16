@@ -11,6 +11,7 @@ export const Route = createFileRoute("/contact")({
     pageHead(
       "Contact Ideafluence | Let’s explore what matters",
       "Have an idea worth exploring, a perspective worth sharing or a conversation worth having? Connect with Ideafluence about ideas and collaborations.",
+      "/contact",
     ),
 });
 function Contact() {
@@ -62,9 +63,7 @@ function Contact() {
             <p className="mt-3">
               <MailLink href={`mailto:${site.contactEmail}`}>{site.contactEmail}</MailLink>
             </p>
-            <p className="section-intro mt-3 text-xs">
-              Social profiles will be available soon.
-            </p>
+            <p className="section-intro mt-3 text-xs">Social profiles will be available soon.</p>
           </div>
         </div>
         <form className="contact-form" onSubmit={submit}>

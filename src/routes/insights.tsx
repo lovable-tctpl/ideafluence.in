@@ -10,6 +10,7 @@ export const Route = createFileRoute("/insights")({
     pageHead(
       "Ideafluence Insights | Ideas worth exploring",
       "Perspectives, reflections, explorations and analysis across AI, leadership, technology, business and society. Independent insights, coming soon.",
+      "/insights",
     ),
 });
 const categories = [

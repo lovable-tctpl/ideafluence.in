@@ -9,16 +9,22 @@ import {
   ComingSoon,
   Closing,
 } from "@/components/site/editorial";
-import { pageHead, site } from "@/lib/site";
+import { pageHead, pageUrl, site } from "@/lib/site";
 import perspective from "@/assets/perspective.webp.asset.json";
 import conversation from "@/assets/conversation.webp.asset.json";
+import shareImage from "@/assets/ideafluence-share.jpg.asset.json";
+import lightLogo from "@/assets/logo-light.png.asset.json";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   component: Index,
   head: () => ({
-    ...pageHead("Ideafluence | Ideas. Intelligence. Influence.", site.description),
-    links: [{ rel: "canonical", href: "/" }],
+    ...pageHead(
+      "Ideafluence | Ideas. Intelligence. Influence.",
+      site.description,
+      "/",
+      shareImage.url,
+    ),
     scripts: [
       {
         type: "application/ld+json",
@@ -26,7 +32,11 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Organization",
           name: site.name,
+          url: pageUrl("/"),
+          logo: `${site.url}${lightLogo.url}`,
           description: site.description,
+          slogan: site.tagline,
+          sameAs: [site.linkedinUrl, site.youtubeUrl, site.instagramUrl],
         }),
       },
       {
@@ -35,6 +45,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: site.name,
+          url: pageUrl("/"),
           description: site.description,
         }),
       },
@@ -49,6 +60,8 @@ function Index() {
           className="hero-image"
           src={perspective.url}
           alt="A person walking toward sunlight through a monumental architectural doorway"
+          width={1536}
+          height={1024}
           fetchPriority="high"
         />
         <div className="site-width hero-content fade-in">
@@ -179,6 +192,8 @@ function Index() {
             <img
               src={conversation.url}
               alt="Two chairs and microphones ready for a thoughtful conversation"
+              width={1448}
+              height={1086}
               loading="lazy"
             />
             <div className="feature-caption">

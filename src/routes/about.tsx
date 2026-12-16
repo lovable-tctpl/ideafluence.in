@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Closing, Eyebrow, PageHeading, Principles } from "@/components/site/editorial";
 import { pageHead } from "@/lib/site";
 import perspective from "@/assets/perspective.webp.asset.json";
+import shareImage from "@/assets/ideafluence-share.jpg.asset.json";
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
   component: About,
@@ -9,6 +10,8 @@ export const Route = createFileRoute("/about")({
     pageHead(
       "About Ideafluence | Ideas. Intelligence. Influence.",
       "Our purpose, mission and independent editorial philosophy: meaningful ideas, real experiences and different perspectives on AI and the world ahead.",
+      "/about",
+      shareImage.url,
     ),
 });
 function About() {
@@ -24,7 +27,10 @@ function About() {
           <img
             src={perspective.url}
             alt="A human figure exploring a sunlit architectural passage"
-            className="w-full"
+            width={1536}
+            height={1024}
+            fetchPriority="high"
+            className="h-auto w-full"
           />
           <p className="mt-4 text-xs text-muted-foreground">
             A different perspective opens new possibilities.
