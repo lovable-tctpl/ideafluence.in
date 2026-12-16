@@ -28,6 +28,8 @@ export default defineConfig({
       { path: "/contact" },
       // Every episode in the central list gets its own static page.
       ...episodes.map((episode) => ({ path: `/dialogues/${episode.slug}` })),
+      // GitHub Pages needs the XML emitted as a static file too.
+      { path: "/sitemap.xml" },
     ],
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

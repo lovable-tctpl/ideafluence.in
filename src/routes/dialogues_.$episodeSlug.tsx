@@ -48,6 +48,7 @@ function episodeHead(episode: Episode) {
 }
 
 export const Route = createFileRoute("/dialogues_/$episodeSlug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const episode = findEpisode(params.episodeSlug);
     if (!episode) throw notFound();

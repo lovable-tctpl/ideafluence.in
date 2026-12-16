@@ -7,6 +7,7 @@ import { pageHead, site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import conversation from "@/assets/conversation.webp.asset.json";
 export const Route = createFileRoute("/dialogues")({
+  staticData: { sitemap: true },
   component: Dialogues,
   head: () =>
     pageHead(

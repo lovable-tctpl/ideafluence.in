@@ -3,6 +3,7 @@ import { Closing, Eyebrow, PageHeading, Principles } from "@/components/site/edi
 import { pageHead } from "@/lib/site";
 import perspective from "@/assets/perspective.webp.asset.json";
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   component: About,
   head: () =>
     pageHead(

@@ -1,5 +1,5 @@
 // Fails the publication when any public page, including every episode, was not prerendered.
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { episodes } from "../src/lib/episodes";
 
@@ -24,4 +24,26 @@ for (const page of pages) {
     process.exit(1);
   }
 }
-console.log(`Verified ${pages.length} prerendered pages.`);
+const sitemap = (() => {
+  try {
+    return readFileSync(join(output, "sitemap.xml"), "utf8");
+  } catch {
+    return "";
+  }
+})();
+const publicPaths = [
+  "/",
+  "/about/",
+  "/dialogues/",
+  "/insights/",
+  "/contact/",
+  ...episodes.map((episode) => `/dialogues/${episode.slug}/`),
+];
+const missingUrls = publicPaths.filter(
+  (path) => !sitemap.includes(`<loc>https://ideafluence.in${path}</loc>`),
+);
+if (missingUrls.length > 0 || (sitemap.match(/<url>/g)?.length ?? 0) !== publicPaths.length) {
+  console.error(`Invalid sitemap.xml; missing or unexpected URLs: ${missingUrls.join(", ")}`);
+  process.exit(1);
+}
+console.log(`Verified ${pages.length} prerendered pages and ${publicPaths.length} sitemap URLs.`);

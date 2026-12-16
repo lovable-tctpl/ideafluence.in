@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeading, Eyebrow, MailLink } from "@/components/site/editorial";
 import { contactHref, pageHead, site } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   component: Contact,
   head: () =>
     pageHead(

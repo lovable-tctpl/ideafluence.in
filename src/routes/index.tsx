@@ -14,6 +14,7 @@ import perspective from "@/assets/perspective.webp.asset.json";
 import conversation from "@/assets/conversation.webp.asset.json";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   component: Index,
   head: () => ({
     ...pageHead("Ideafluence | Ideas. Intelligence. Influence.", site.description),

@@ -20,3 +20,4 @@
 - [x] Ideafluence Dialogues podcast logo added to the episode page from Sunil's supplied artwork.
 - [x] Episode 001 teaser 3 live; sections titled "Episode Teasers" and "Watch the Full Episode".
 - [ ] Episode 001 full episode; awaits its YouTube link (set in src/lib/episodes.ts).
+- [x] Publish a static sitemap covering all public pages and reference it from robots.txt.

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Closing, ComingSoon, PageHeading, Eyebrow } from "@/components/site/editorial";
 import { pageHead } from "@/lib/site";
 export const Route = createFileRoute("/insights")({
+  staticData: { sitemap: true },
   component: Insights,
   head: () =>
     pageHead(
