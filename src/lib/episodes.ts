@@ -92,9 +92,9 @@ export const episodes: Episode[] = [
     fullEpisode: {
       title: "AI in BFSI: From Digital Transformation to Intelligent Banking",
       description:
-        "Our complete conversation with Dr. Siddhartha Pappala will be available here shortly.",
-      youtubeUrl: null,
-      status: "pending",
+        "Watch our complete conversation with Dr. Siddhartha Pappala.",
+      youtubeUrl: "https://www.youtube.com/watch?v=OK8MLMzL2DM",
+      status: "public",
       summary: null,
     },
     themes: [

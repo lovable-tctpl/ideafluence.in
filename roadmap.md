@@ -19,7 +19,7 @@
 - [x] Episode 001 guest biography: left out by Sunil's instruction for now.
 - [x] Ideafluence Dialogues podcast logo added to the episode page from Sunil's supplied artwork.
 - [x] Episode 001 teaser 3 live; sections titled "Episode Teasers" and "Watch the Full Episode".
-- [ ] Episode 001 full episode; awaits its YouTube link (set in src/lib/episodes.ts).
+- [x] Episode 001 full episode released using Sunil's supplied YouTube link.
 - [x] Publish a static sitemap covering all public pages and reference it from robots.txt.
 - [x] SEO: every page names its own ideafluence.in address (canonical and sharing); Home, About and Dialogues have share pictures; Organization, WebSite, PodcastSeries, PodcastEpisode and breadcrumb details added.
 - [x] SEO: lighter podcast logo on the episode page, picture dimensions and font preconnect for speed.

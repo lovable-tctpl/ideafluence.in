@@ -19,8 +19,8 @@ describe("Episode 001 videos", () => {
       "What Is Agentic AI in Banking?",
       "Can AI Make Banking More Human?",
     ]));
-  it("keeps the full episode unpublished", () =>
-    expect(playableVideoId(episode.fullEpisode)).toBeNull());
+  it("embeds the full episode with the supplied video ID", () =>
+    expect(playableVideoId(episode.fullEpisode)).toBe("OK8MLMzL2DM"));
   it("never exposes a video that is not marked public, even with a link", () =>
     expect(
       playableVideoId({ youtubeUrl: "https://youtu.be/a8ItxtF4mPY", status: "pending" }),
