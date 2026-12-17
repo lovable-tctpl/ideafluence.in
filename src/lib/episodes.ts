@@ -5,6 +5,7 @@ import shareImage from "../assets/dialogues-share.jpg.asset.json";
 import podcastArtwork from "../assets/dialogues-podcast.png.asset.json";
 import podcastLogo from "../assets/dialogues-podcast-512.webp.asset.json";
 import guestPhoto from "../assets/dr-siddhartha-pappala-episode-001.jpg.asset.json";
+import guestPhotoSmall from "../assets/dr-siddhartha-pappala-episode-001-480.jpg.asset.json";
 
 export type VideoStatus = "public" | "pending";
 export type EpisodeVideo = {
@@ -12,10 +13,12 @@ export type EpisodeVideo = {
   description: string;
   youtubeUrl: string | null;
   status: VideoStatus;
+  /** Official publication timestamp from the Ideafluence YouTube feed; null when unavailable. */
+  publishedAt: string | null;
 };
 export type EpisodeGuest = {
   name: string;
-  photo: { url: string; alt: string; width: number; height: number } | null;
+  photo: { url: string; smallUrl: string; alt: string; width: number; height: number } | null;
   biography: string[] | null;
   linkedinUrl: string | null;
 };
@@ -52,6 +55,7 @@ export const episodes: Episode[] = [
       name: "Dr. Siddhartha Pappala",
       photo: {
         url: guestPhoto.url,
+        smallUrl: guestPhotoSmall.url,
         alt: "Dr. Siddhartha Pappala, guest on Ideafluence Dialogues Episode 001",
         width: 864,
         height: 1091,
@@ -64,7 +68,7 @@ export const episodes: Episode[] = [
       "In this conversation, we explore the role of AI in BFSI, the evolution from traditional automation to Agentic AI, the future of banking jobs and the importance of keeping banking human.",
     ],
     metaDescription:
-      "Explore how Artificial Intelligence is transforming banking, financial services, customer experience and the future of banking jobs in this conversation with Dr. Siddhartha Pappala.",
+      "Explore AI in BFSI and artificial intelligence in banking with Dr. Siddhartha Pappala: Agentic AI, banking jobs, customer experience and keeping banking human.",
     shareImage: shareImage.url,
     teasers: [
       {
@@ -73,6 +77,7 @@ export const episodes: Episode[] = [
           "AI agents are taking over routine tasks in banking. What does this mean for entry-level roles, and how should young professionals prepare for the change?",
         youtubeUrl: "https://youtu.be/a8ItxtF4mPY",
         status: "public",
+        publishedAt: "2026-12-13T09:51:53+00:00",
       },
       {
         title: "What Is Agentic AI in Banking?",
@@ -80,6 +85,7 @@ export const episodes: Episode[] = [
           "What is the difference between Generative AI and Agentic AI? Discover how an AI system can move beyond answering questions to executing multi-step banking workflows.",
         youtubeUrl: "https://youtu.be/JLsHGzLcLwk",
         status: "public",
+        publishedAt: "2026-12-14T09:54:55+00:00",
       },
       {
         title: "Can AI Make Banking More Human?",
@@ -87,14 +93,15 @@ export const episodes: Episode[] = [
           "If AI takes over routine work, can banking employees spend more time understanding customers and helping them?",
         youtubeUrl: "https://youtu.be/cYtf40tYwOI",
         status: "public",
+        publishedAt: "2026-12-15T06:36:27+00:00",
       },
     ],
     fullEpisode: {
       title: "AI in BFSI: From Digital Transformation to Intelligent Banking",
-      description:
-        "Watch our complete conversation with Dr. Siddhartha Pappala.",
+      description: "Watch our complete conversation with Dr. Siddhartha Pappala.",
       youtubeUrl: "https://www.youtube.com/watch?v=OK8MLMzL2DM",
       status: "public",
+      publishedAt: "2026-12-17T09:13:42+00:00",
       summary: null,
     },
     themes: [
@@ -137,4 +144,20 @@ export function youtubeId(url: string | null): string | null {
 /** A video is shown only when it is marked public and has a valid YouTube link. */
 export function playableVideoId(video: Pick<EpisodeVideo, "youtubeUrl" | "status">): string | null {
   return video.status === "public" ? youtubeId(video.youtubeUrl) : null;
+}
+
+/** Google video details are emitted only for playable videos with an official publication date. */
+export function videoStructuredData(video: EpisodeVideo) {
+  const id = playableVideoId(video);
+  if (!id || !video.publishedAt) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${id}/hqdefault.jpg`],
+    uploadDate: video.publishedAt,
+    contentUrl: `https://www.youtube.com/watch?v=${id}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
+  };
 }

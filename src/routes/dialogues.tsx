@@ -9,13 +9,13 @@ import conversation from "@/assets/conversation.webp.asset.json";
 import shareImage from "@/assets/conversation-share.jpg.asset.json";
 
 const dialoguesDescription =
-  "Long-form conversations exploring real experiences, ideas, leadership, artificial intelligence and the world ahead. Watch previews from the flagship Ideafluence series.";
+  "Long-form conversations on AI, leadership, technology, business transformation and the human choices shaping industries. Watch Ideafluence Dialogues on YouTube.";
 export const Route = createFileRoute("/dialogues")({
   staticData: { sitemap: true },
   component: Dialogues,
   head: () => ({
     ...pageHead(
-      "Ideafluence Dialogues | Conversations beyond the hype",
+      "Ideafluence Dialogues | AI, leadership and technology",
       dialoguesDescription,
       "/dialogues",
       shareImage.url,

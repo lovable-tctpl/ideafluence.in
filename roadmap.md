@@ -23,7 +23,12 @@
 - [x] Publish a static sitemap covering all public pages and reference it from robots.txt.
 - [x] SEO: every page names its own ideafluence.in address (canonical and sharing); Home, About and Dialogues have share pictures; Organization, WebSite, PodcastSeries, PodcastEpisode and breadcrumb details added.
 - [x] SEO: lighter podcast logo on the episode page, picture dimensions and font preconnect for speed.
-- [ ] SEO: Google Search Console; awaits Sunil connecting it (verify ideafluence.in, submit sitemap, check indexing).
-- [ ] SEO: video details for the teasers; await each video's YouTube publish date, which could not be read automatically.
-- [ ] SEO: share pictures for Insights and Contact; these pages show no picture, so they await an approved image.
-- [ ] SEO: search topics and more content; awaits Sunil's choice of target searches, real Insights articles and further episodes.
+- [x] Performance: a 36 KB phone copy of the supplied guest portrait preserves the original for larger displays; live home and Episode 001 both scored 100 SEO and 87 mobile performance before this final image improvement.
+- [ ] SEO: Google Search Console deferred at Sunil's request (verify ideafluence.in, submit sitemap, check indexing).
+- [x] SEO: official YouTube publication dates and VideoObject details added for all three teasers and the full episode.
+- [x] SEO: Insights and Contact show approved editorial imagery and have correctly sized share pictures.
+- [x] SEO: India search research applied to existing Dialogues, Episode 001 and Insights metadata, prioritizing AI in BFSI and artificial intelligence in banking.
+- [ ] Content: real Insights articles and further episodes await Sunil's approved editorial material.
+- [x] Verification: live sitemap, canonical addresses, full episode embed and Google Analytics measurement confirmed; home and Episode 001 each scored 100 SEO and 87 mobile performance in Lighthouse.
+- [ ] Deployment: confirm this update on ideafluence.in after the next GitHub publishing run.
+- [ ] Playback: YouTube shows the automated test browser a bot-confirmation screen, so actual playback still needs one normal-browser check.

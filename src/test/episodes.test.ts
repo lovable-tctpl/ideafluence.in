@@ -1,7 +1,13 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
-import { findEpisode, playableVideoId, series, youtubeId } from "@/lib/episodes";
+import {
+  findEpisode,
+  playableVideoId,
+  series,
+  videoStructuredData,
+  youtubeId,
+} from "@/lib/episodes";
 import { routeTree } from "@/routeTree.gen";
 
 const episode = findEpisode("episode-001-ai-in-bfsi")!;
@@ -38,7 +44,42 @@ describe("Episode 001 videos", () => {
     expect(youtubeId("https://example.org/a8ItxtF4mPY")).toBeNull());
 });
 
+describe("Video search details", () => {
+  it("uses the official YouTube publication dates for every released video", () => {
+    expect([...episode.teasers, episode.fullEpisode].map((video) => video.publishedAt)).toEqual([
+      "2026-12-13T09:51:53+00:00",
+      "2026-12-14T09:54:55+00:00",
+      "2026-12-15T06:36:27+00:00",
+      "2026-12-17T09:13:42+00:00",
+    ]);
+  });
+  it("describes a public dated video with its thumbnail and player address", () => {
+    expect(videoStructuredData(episode.teasers[0]!)).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      uploadDate: "2026-12-13T09:51:53+00:00",
+      thumbnailUrl: ["https://i.ytimg.com/vi/a8ItxtF4mPY/hqdefault.jpg"],
+      embedUrl: "https://www.youtube-nocookie.com/embed/a8ItxtF4mPY",
+    });
+  });
+  it("omits video search details when no authoritative publication date is known", () =>
+    expect(
+      videoStructuredData({
+        title: "Unreleased",
+        description: "Not yet published.",
+        youtubeUrl: "https://youtu.be/a8ItxtF4mPY",
+        status: "public",
+        publishedAt: null,
+      }),
+    ).toBeNull());
+});
+
 describe("Episode 001 guest", () => {
+  it("offers a smaller copy of the supplied portrait for small displays", () => {
+    expect(episode.guest.photo?.smallUrl).toMatch(
+      /^\/__l5e\/assets-v1\/.+\/dr-siddhartha-pappala-episode-001-480\.jpg$/,
+    );
+  });
   it("shows the supplied name and LinkedIn profile without an invented biography", () => {
     expect(episode.guest.name).toBe("Dr. Siddhartha Pappala");
     expect(episode.guest.biography).toBeNull();

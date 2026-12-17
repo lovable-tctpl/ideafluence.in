@@ -31,6 +31,11 @@ for (const page of pages) {
     console.error(`Wrong or missing canonical address on ${page}; expected ${address}`);
     process.exit(1);
   }
+  const shareImages = html.match(/<meta property="og:image"[^>]*>/g) ?? [];
+  if (shareImages.length !== 1) {
+    console.error(`Wrong or missing sharing image on ${page}`);
+    process.exit(1);
+  }
 }
 const sitemap = (() => {
   try {

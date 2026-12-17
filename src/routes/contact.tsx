@@ -4,6 +4,8 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeading, Eyebrow, MailLink } from "@/components/site/editorial";
 import { contactHref, pageHead, site } from "@/lib/site";
+import conversation from "@/assets/conversation.webp.asset.json";
+import shareImage from "@/assets/conversation-share.jpg.asset.json";
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
   component: Contact,
@@ -12,6 +14,7 @@ export const Route = createFileRoute("/contact")({
       "Contact Ideafluence | Let’s explore what matters",
       "Have an idea worth exploring, a perspective worth sharing or a conversation worth having? Connect with Ideafluence about ideas and collaborations.",
       "/contact",
+      shareImage.url,
     ),
 });
 function Contact() {
@@ -58,6 +61,14 @@ function Contact() {
               we would love to hear from you.
             </p>
           </div>
+          <img
+            src={conversation.url}
+            alt="Two chairs and microphones ready for a thoughtful conversation"
+            width={1448}
+            height={1086}
+            fetchPriority="high"
+            className="mt-8 h-auto w-full max-w-md"
+          />
           <div className="mt-9 border-t border-border pt-6">
             <span className="status">Direct</span>
             <p className="mt-3">

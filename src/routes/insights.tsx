@@ -3,14 +3,17 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Closing, ComingSoon, PageHeading, Eyebrow } from "@/components/site/editorial";
 import { pageHead } from "@/lib/site";
+import perspective from "@/assets/perspective.webp.asset.json";
+import shareImage from "@/assets/ideafluence-share.jpg.asset.json";
 export const Route = createFileRoute("/insights")({
   staticData: { sitemap: true },
   component: Insights,
   head: () =>
     pageHead(
-      "Ideafluence Insights | Ideas worth exploring",
-      "Perspectives, reflections, explorations and analysis across AI, leadership, technology, business and society. Independent insights, coming soon.",
+      "AI, Leadership & Technology Insights | Ideafluence",
+      "Perspectives and analysis on AI, leadership, technology, business and society. New Ideafluence Insights are coming soon.",
       "/insights",
+      shareImage.url,
     ),
 });
 const categories = [
@@ -31,19 +34,29 @@ function Insights() {
         description="Perspectives, reflections, explorations and analysis across AI, leadership, technology, business and society."
       />
       <section className="section site-width">
-        <div className="story-grid">
-          <h2 className="section-title">
-            Not more noise.
-            <br />
-            More understanding.
-          </h2>
-          <div className="prose">
-            <p>
-              From emerging ideas and industry developments to questions that challenge conventional
-              thinking, we explore the context, implications and possibilities behind what is
-              changing.
-            </p>
-            <p>Not to add more noise. But to help make sense of it.</p>
+        <div className="feature-grid">
+          <img
+            src={perspective.url}
+            alt="A person walking toward sunlight through a monumental architectural doorway"
+            width={1536}
+            height={1024}
+            fetchPriority="high"
+            className="h-auto w-full"
+          />
+          <div>
+            <h2 className="section-title">
+              Not more noise.
+              <br />
+              More understanding.
+            </h2>
+            <div className="prose mt-6">
+              <p>
+                From emerging ideas and industry developments to questions that challenge
+                conventional thinking, we explore the context, implications and possibilities behind
+                what is changing.
+              </p>
+              <p>Not to add more noise. But to help make sense of it.</p>
+            </div>
           </div>
         </div>
         <div className="mt-16">

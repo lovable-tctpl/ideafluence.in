@@ -4,13 +4,24 @@ import { Eyebrow } from "@/components/site/editorial";
 import { EpisodeList } from "@/components/site/episode-list";
 import { TeaserCard, VideoFrame, YouTubeLink } from "@/components/site/episode-video";
 import { Button } from "@/components/ui/button";
-import { episodes, findEpisode, playableVideoId, series, type Episode } from "@/lib/episodes";
+import {
+  episodes,
+  findEpisode,
+  playableVideoId,
+  series,
+  videoStructuredData,
+  type Episode,
+} from "@/lib/episodes";
 import { pageUrl, site } from "@/lib/site";
 
 function episodeHead(episode: Episode) {
   const title = `${episode.title} | ${series.name}`;
   const url = pageUrl(`/dialogues/${episode.slug}`);
   const image = `${site.url}${episode.shareImage}`;
+  const videoScripts = [...episode.teasers, episode.fullEpisode].flatMap((video) => {
+    const data = videoStructuredData(video);
+    return data ? [{ type: "application/ld+json", children: JSON.stringify(data) }] : [];
+  });
   return {
     meta: [
       { title },
@@ -57,6 +68,7 @@ function episodeHead(episode: Episode) {
           ],
         }),
       },
+      ...videoScripts,
     ],
   };
 }
@@ -143,6 +155,8 @@ function EpisodePage() {
             <figure className="w-full max-w-[240px] justify-self-center md:max-w-[280px] lg:max-w-[320px]">
               <img
                 src={guest.photo.url}
+                srcSet={`${guest.photo.smallUrl} 480w, ${guest.photo.url} 864w`}
+                sizes="(min-width: 1024px) 320px, (min-width: 768px) 280px, 240px"
                 alt={guest.photo.alt}
                 width={guest.photo.width}
                 height={guest.photo.height}
@@ -202,6 +216,8 @@ function EpisodePage() {
             {guest.photo ? (
               <img
                 src={guest.photo.url}
+                srcSet={`${guest.photo.smallUrl} 480w, ${guest.photo.url} 864w`}
+                sizes="160px"
                 alt={guest.photo.alt}
                 width={guest.photo.width}
                 height={guest.photo.height}
