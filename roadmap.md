@@ -12,7 +12,7 @@
 - [x] GitHub Pages deployment confirmed live.
 - [x] Verify static photo and logo export for independent GitHub hosting using all four real public assets; 11 tests passed.
 - [x] ideafluence.in serves the site over HTTPS (home and /about/ return 200).
-- [ ] Header mark awaits a true vector or larger PNG; supplied file is a 232x195 JPEG inside an SVG, softer than the current board crops.
+- [x] Header logo decision: retain the existing approved artwork; sharper replacement deferred because Sunil has no true vector or larger PNG.
 - [x] Add Google Analytics visitor tracking (visits, geography, devices, sources) for the public site; previews and local runs excluded.
 - [x] Episode 001 page at /dialogues/episode-001-ai-in-bfsi with two public teasers, linked from Dialogues.
 - [x] Episode 001 official guest photograph added beside the introduction with caption; original appearance and proportions preserved.
