@@ -61,7 +61,13 @@ export function pageUrl(path: string) {
  * Search and sharing details for a page. `shareImage` is the 1200x630 rendition of a picture
  * the page itself shows; pages without a picture leave it out.
  */
-export function pageHead(title: string, description: string, path: string, shareImage?: string) {
+export function pageHead(
+  title: string,
+  description: string,
+  path: string,
+  shareImage?: string,
+  type: "website" | "article" = "website",
+) {
   const url = pageUrl(path);
   const image = shareImage ? `${site.url}${shareImage}` : null;
   return {
@@ -70,7 +76,7 @@ export function pageHead(title: string, description: string, path: string, share
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: type },
       { property: "og:url", content: url },
       { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
       ...(image

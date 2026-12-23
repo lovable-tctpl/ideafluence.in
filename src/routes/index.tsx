@@ -6,9 +6,10 @@ import {
   TextLink,
   Pillars,
   Principles,
-  ComingSoon,
   Closing,
 } from "@/components/site/editorial";
+import { InsightList } from "@/components/site/insight-list";
+import { insights } from "@/lib/insights";
 import { pageHead, pageUrl, site } from "@/lib/site";
 import perspective from "@/assets/perspective.webp.asset.json";
 import conversation from "@/assets/conversation.webp.asset.json";
@@ -242,10 +243,7 @@ function Index() {
           Perspectives, reflections and ideas across AI, technology, leadership, business and
           society.
         </p>
-        <ComingSoon
-          title="Good ideas take thought."
-          description="Our first insights and perspectives are on their way."
-        />
+        <InsightList insights={insights} />
         <div className="mt-5">
           <TextLink to="/insights">Explore Ideafluence Insights</TextLink>
         </div>

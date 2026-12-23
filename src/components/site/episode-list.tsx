@@ -40,7 +40,9 @@ export function EpisodeList({
               <span className="status mt-5">
                 {playableVideoId(episode.fullEpisode)
                   ? "Full episode available"
-                  : "Teasers available. Full episode coming soon"}
+                  : episode.teasers.some((teaser) => playableVideoId(teaser))
+                    ? "Teasers available. Full episode coming soon"
+                    : "Episode coming soon"}
               </span>
             </span>
             <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />

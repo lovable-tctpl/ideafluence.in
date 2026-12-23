@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Closing, ComingSoon, PageHeading, Eyebrow } from "@/components/site/editorial";
+import { InsightList } from "@/components/site/insight-list";
+import { insights } from "@/lib/insights";
 import { pageHead } from "@/lib/site";
 import perspective from "@/assets/perspective.webp.asset.json";
 import shareImage from "@/assets/ideafluence-share.jpg.asset.json";
@@ -26,6 +28,10 @@ const categories = [
 ];
 function Insights() {
   const [category, setCategory] = useState("All perspectives");
+  const visibleInsights =
+    category === "All perspectives"
+      ? insights
+      : insights.filter((insight) => insight.category === category);
   return (
     <>
       <PageHeading
@@ -75,14 +81,14 @@ function Insights() {
             ))}
           </div>
           <div aria-live="polite">
-            <ComingSoon
-              title={
-                category === "All perspectives"
-                  ? "Thoughtful perspectives are on their way."
-                  : `${category} perspectives are on their way.`
-              }
-              description="Articles, opinions, reflections, analysis, interviews, research briefs and perspectives. Coming soon to Ideafluence."
-            />
+            {visibleInsights.length > 0 ? (
+              <InsightList insights={visibleInsights} />
+            ) : (
+              <ComingSoon
+                title={`${category} perspectives are on their way.`}
+                description="Articles, opinions, reflections, analysis, interviews, research briefs and perspectives. Coming soon to Ideafluence."
+              />
+            )}
           </div>
         </div>
       </section>

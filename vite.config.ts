@@ -9,6 +9,7 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { episodes } from "./src/lib/episodes";
+import { insights } from "./src/lib/insights";
 
 export default defineConfig({
   // Keep the static output path identical in Lovable and on GitHub's runner.
@@ -26,8 +27,9 @@ export default defineConfig({
       { path: "/dialogues" },
       { path: "/insights" },
       { path: "/contact" },
-      // Every episode in the central list gets its own static page.
+      // Every episode and Insight in the central lists gets its own static page.
       ...episodes.map((episode) => ({ path: `/dialogues/${episode.slug}` })),
+      ...insights.map((insight) => ({ path: `/insights/${insight.slug}` })),
       // GitHub Pages needs the XML emitted as a static file too.
       { path: "/sitemap.xml" },
     ],

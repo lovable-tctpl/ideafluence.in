@@ -33,17 +33,17 @@ use the editor.
 
 ## Project architecture
 
-- Keep content in five TanStack leaf routes plus one episode route (dialogues_.$episodeSlug.tsx, a sibling of the Dialogues page, not a child) with a shared root shell; every page needs distinct metadata and consistent navigation.
+- Keep the five main TanStack leaf routes plus reusable sibling detail routes for episodes (dialogues_.$episodeSlug.tsx) and Insights (insights_.$articleSlug.tsx), with a shared root shell; every page needs distinct metadata and consistent navigation.
 - Keep shared content, theme resolution and configurable contact destination in the browser-safe site module; no backend is needed for this static publication.
 - Theme preference is the only locally persisted state; initialize after hydration to keep server and browser markup consistent.
 - Use a configurable mailto contact destination and honest unconfigured states; never simulate delivery.
-- Keep future episode and article collections empty until real editorial data is supplied; use reusable coming-soon layouts instead of demo content.
+- Publish only supplied editorial data; keep unreleased videos and unavailable article categories in honest coming-soon states instead of demo content.
 - Prerender every public page and /sitemap.xml with automatic discovery disabled; content is static and identical for every visitor.
 - Hosting is GitHub Pages via .github/workflows/deploy-pages.yml; explicitly set Nitro output to dist/client in vite.config.ts and verify every prerendered page and the sitemap before upload, because external runners otherwise default to .output/public. Router uses trailingSlash "preserve" so subfolder prerender (/about/index.html) succeeds.
 - Run scripts/export-assets.ts after external builds to copy pointer media from the public Lovable asset host into matching static paths; GitHub Pages cannot serve Lovable's asset proxy, so validate content type and byte size before publishing.
 - Visitor tracking is Google Analytics started once from the root component effect via src/lib/analytics.ts; the public measurement ID lives in the site module with the connector env value taking precedence, because GitHub's runner has no Lovable env. Local and preview hosts are never tracked, and no manual page_view events are sent (GA4 counts route changes itself).
-- Episodes, guests and every video live only in src/lib/episodes.ts; a video renders only when its status is "public" and its YouTube link parses, so releasing one is a data edit. vite.config.ts and scripts/verify-pages.ts read that list to prerender and verify each episode page, so keep the file free of "@/" and import.meta imports.
+- Episodes, guests and every video live only in src/lib/episodes.ts; approved Insight articles live in src/lib/insights.ts with related content connected by slugs. A video renders only when its status is "public" and its YouTube link parses, so releasing one is a data edit. vite.config.ts and scripts/verify-pages.ts read both lists to prerender and verify each detail page, so keep these files free of "@/" and import.meta imports.
 - Canonical and share URLs use site.url (the ideafluence.in custom domain on GitHub Pages) with a trailing slash, matching the prerendered folder paths.
-- Generate the sitemap from route staticData decisions and the central episodes list; omit lastmod until authoritative page-specific timestamps exist, and verify the static XML before GitHub Pages upload.
+- Generate the sitemap from route staticData decisions and the central episode and Insight lists; omit lastmod until authoritative page-specific timestamps exist, and verify the static XML before GitHub Pages upload.
 - Build every page head with pageHead/pageUrl from the site module so canonical and og:url stay self-referencing; pass a share image only as a 1200x630 pointer cropped from a picture that page shows, because unsized or unrelated images break link previews. verify-pages.ts fails the publication on a wrong canonical.
 - Guest photographs use intrinsic dimensions and bounded widths with automatic height in the episode introduction, preserving proportions without letting portraits dominate the content.

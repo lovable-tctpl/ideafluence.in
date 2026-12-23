@@ -6,6 +6,7 @@ import podcastArtwork from "../assets/dialogues-podcast.png.asset.json";
 import podcastLogo from "../assets/dialogues-podcast-512.webp.asset.json";
 import guestPhoto from "../assets/dr-siddhartha-pappala-episode-001.jpg.asset.json";
 import guestPhotoSmall from "../assets/dr-siddhartha-pappala-episode-001-480.jpg.asset.json";
+import environmentalShareImage from "../assets/environmental-resilience-share.jpg.asset.json";
 
 export type VideoStatus = "public" | "pending";
 export type EpisodeVideo = {
@@ -33,6 +34,7 @@ export type Episode = {
   teasers: EpisodeVideo[];
   fullEpisode: EpisodeVideo & { summary: string[] | null };
   themes: string[];
+  relatedInsightSlug?: string;
 };
 
 export const series = {
@@ -113,6 +115,43 @@ export const episodes: Episode[] = [
       "AI, customer experience and human interaction.",
       "Trust and responsible AI adoption in financial services.",
     ],
+  },
+  {
+    slug: "episode-002-ai-for-environmental-resilience",
+    number: "002",
+    title: "Harnessing AI for Environmental Resilience",
+    guest: {
+      name: "Dr. Surajit Lahiri",
+      photo: null,
+      biography: null,
+      linkedinUrl: null,
+    },
+    description: [
+      "Exploring the intersection of technology and nature with Dr. Surajit Lahiri.",
+      "In this conversation, we explore how artificial intelligence can help anticipate environmental risks, support early warnings and move environmental management from reaction to proaction.",
+    ],
+    metaDescription:
+      "Explore AI for environmental resilience with Dr. Surajit Lahiri in Ideafluence Dialogues Episode 002: environmental risk, early warnings and preventative action.",
+    shareImage: environmentalShareImage.url,
+    teasers: [],
+    fullEpisode: {
+      title: "Harnessing AI for Environmental Resilience",
+      description:
+        "The full conversation with Dr. Surajit Lahiri will be available here after its release.",
+      youtubeUrl: null,
+      status: "pending",
+      publishedAt: null,
+      summary: null,
+    },
+    themes: [
+      "The role of AI beyond business.",
+      "Environmental risk and early warning systems.",
+      "Responsibility and funding for preventative action.",
+      "Satellite imagery, connected sensors and environmental data.",
+      "From reactive response to proactive environmental management.",
+      "Ecological balance and economic viability.",
+    ],
+    relatedInsightSlug: "harnessing-ai-for-environmental-resilience",
   },
 ];
 

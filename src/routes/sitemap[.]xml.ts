@@ -8,6 +8,7 @@ import {
   type SitemapEntry,
 } from "@/lib/sitemap";
 import { episodes } from "@/lib/episodes";
+import { insights } from "@/lib/insights";
 
 const BASE_URL = "https://ideafluence.in";
 
@@ -35,6 +36,19 @@ export const Route = createFileRoute("/sitemap.xml")({
               hash: "",
             });
             const path = sitemapPathForLocation(router, location, episodeRouteId);
+            if (path) entries.push({ path: canonicalPagePath(path) });
+          }
+        }
+        const insightRouteId = "/insights_/$articleSlug";
+        if (isSitemapRouteIncluded(router.routesById[insightRouteId])) {
+          for (const insight of insights) {
+            const location = router.buildLocation({
+              to: "/insights/$articleSlug",
+              params: { articleSlug: insight.slug },
+              search: () => ({}),
+              hash: "",
+            });
+            const path = sitemapPathForLocation(router, location, insightRouteId);
             if (path) entries.push({ path: canonicalPagePath(path) });
           }
         }

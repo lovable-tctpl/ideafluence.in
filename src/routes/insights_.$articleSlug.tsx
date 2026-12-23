@@ -1,0 +1,181 @@
+import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Eyebrow } from "@/components/site/editorial";
+import { Button } from "@/components/ui/button";
+import { findEpisode, playableVideoId } from "@/lib/episodes";
+import { findInsight, type Insight } from "@/lib/insights";
+import { pageHead, pageUrl, site } from "@/lib/site";
+
+function insightHead(insight: Insight) {
+  const path = `/insights/${insight.slug}`;
+  const url = pageUrl(path);
+  const image = `${site.url}${insight.shareImage}`;
+  return {
+    ...pageHead(
+      `${insight.title} | Ideafluence Insights`,
+      insight.metaDescription,
+      path,
+      insight.shareImage,
+      "article",
+    ),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: insight.title,
+          description: insight.metaDescription,
+          articleSection: insight.category,
+          url,
+          image,
+          publisher: { "@type": "Organization", name: site.name, url: pageUrl("/") },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: site.name, item: pageUrl("/") },
+            { "@type": "ListItem", position: 2, name: "Insights", item: pageUrl("/insights") },
+            { "@type": "ListItem", position: 3, name: insight.title, item: url },
+          ],
+        }),
+      },
+    ],
+  };
+}
+
+export const Route = createFileRoute("/insights_/$articleSlug")({
+  staticData: { sitemap: true },
+  loader: ({ params }) => {
+    const insight = findInsight(params.articleSlug);
+    if (!insight) throw notFound();
+    return { insight };
+  },
+  head: ({ loaderData }) =>
+    loaderData
+      ? insightHead(loaderData.insight)
+      : {
+          meta: [
+            { title: "Insight not found | Ideafluence" },
+            { name: "robots", content: "noindex" },
+          ],
+        },
+  component: InsightPage,
+  notFoundComponent: () => (
+    <Missing
+      title="This insight isn't here."
+      text="It may have moved, or it hasn't been published."
+    />
+  ),
+  errorComponent: ({ error }: ErrorComponentProps) => {
+    console.error(error);
+    return <Missing title="This insight didn't load." text="Please try again in a moment." />;
+  },
+});
+
+function Missing({ title, text }: { title: string; text: string }) {
+  return (
+    <section className="section site-width">
+      <h1 className="section-title">{title}</h1>
+      <p className="section-intro">{text}</p>
+      <Button asChild className="editorial-button mt-8">
+        <Link to="/insights">Back to Insights</Link>
+      </Button>
+    </section>
+  );
+}
+
+function InsightPage() {
+  const { insight } = Route.useLoaderData();
+  const episode = findEpisode(insight.relatedEpisodeSlug);
+  const episodeLive = episode ? playableVideoId(episode.fullEpisode) !== null : false;
+
+  return (
+    <article>
+      <header className="band">
+        <div className="site-width py-14 md:py-20">
+          <div className="fade-in max-w-4xl">
+            <Link
+              to="/insights"
+              className="inline-flex items-center gap-2 text-[11px] font-semibold text-paper/70 hover:text-paper"
+            >
+              <ArrowLeft className="size-3" aria-hidden="true" /> All Insights
+            </Link>
+            <p className="eyebrow mt-9 text-gold">{insight.category}</p>
+            <h1 className="mt-6 font-editorial text-[38px] font-normal leading-[1.12] md:text-[58px]">
+              {insight.title}
+            </h1>
+            <p className="mt-6 max-w-3xl font-editorial text-xl text-gold md:text-2xl">
+              {insight.deck}
+            </p>
+            <div className="prose mt-8 max-w-2xl">
+              {insight.introduction.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section className="section site-width" aria-label="Article introduction image">
+        <img
+          src={insight.image.url}
+          srcSet={`${insight.image.smallUrl} 768w, ${insight.image.url} 1440w`}
+          sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 112px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+          alt={insight.image.alt}
+          width={insight.image.width}
+          height={insight.image.height}
+          fetchPriority="high"
+          className="h-auto w-full"
+        />
+      </section>
+
+      <section className="site-width pb-20" aria-label="Article text">
+        {insight.sections.map((section) => (
+          <section key={section.title} className="article-layout border-t border-border py-10">
+            <h2 className="font-editorial text-[30px] font-normal leading-tight">
+              {section.title}
+            </h2>
+            <div className="prose text-[15px]">
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+        ))}
+      </section>
+
+      {episode && (
+        <section className="section band" aria-labelledby="continue-conversation-heading">
+          <div className="site-width story-grid items-center">
+            <div>
+              <Eyebrow>Continue the conversation</Eyebrow>
+              <h2 id="continue-conversation-heading" className="section-title">
+                Ideafluence Dialogues. Episode {episode.number}.
+              </h2>
+            </div>
+            <div>
+              <p className="section-intro !mt-0">
+                Explore the conversation with {episode.guest.name} and the ideas behind this
+                perspective.
+              </p>
+              <p className="status mt-6">
+                {episodeLive ? "Full episode available" : "Full episode coming soon"}
+              </p>
+              <Button asChild className="editorial-button button-hero mt-7">
+                <Link to="/dialogues/$episodeSlug" params={{ episodeSlug: episode.slug }}>
+                  {episodeLive ? "Watch Episode" : "Explore Episode"} {episode.number}
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}

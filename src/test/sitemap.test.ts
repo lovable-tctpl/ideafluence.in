@@ -8,7 +8,9 @@ const publicPaths = [
   "/contact/",
   "/dialogues/",
   "/dialogues/episode-001-ai-in-bfsi/",
+  "/dialogues/episode-002-ai-for-environmental-resilience/",
   "/insights/",
+  "/insights/harnessing-ai-for-environmental-resilience/",
 ];
 
 describe("sitemap XML", () => {
@@ -22,6 +24,7 @@ describe("sitemap XML", () => {
       "/insights",
     ]);
     expect(isSitemapRouteIncluded(router.routesById["/dialogues_/$episodeSlug"])).toBe(true);
+    expect(isSitemapRouteIncluded(router.routesById["/insights_/$articleSlug"])).toBe(true);
     expect(isSitemapRouteIncluded(router.routesById["/sitemap.xml"])).toBe(false);
   });
 

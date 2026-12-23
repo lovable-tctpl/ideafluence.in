@@ -44,6 +44,31 @@ describe("Episode 001 videos", () => {
     expect(youtubeId("https://example.org/a8ItxtF4mPY")).toBeNull());
 });
 
+describe("Episode 002 release state", () => {
+  const secondEpisode = findEpisode("episode-002-ai-for-environmental-resilience")!;
+
+  it("introduces the supplied guest without inventing media or a biography", () => {
+    expect(secondEpisode.number).toBe("002");
+    expect(secondEpisode.guest).toEqual({
+      name: "Dr. Surajit Lahiri",
+      photo: null,
+      biography: null,
+      linkedinUrl: null,
+    });
+  });
+
+  it("keeps the full episode and teasers unavailable until official links are supplied", () => {
+    expect(secondEpisode.fullEpisode.youtubeUrl).toBeNull();
+    expect(secondEpisode.fullEpisode.status).toBe("pending");
+    expect(playableVideoId(secondEpisode.fullEpisode)).toBeNull();
+    expect(secondEpisode.teasers).toEqual([]);
+  });
+
+  it("connects the episode to its companion Insight", () => {
+    expect(secondEpisode.relatedInsightSlug).toBe("harnessing-ai-for-environmental-resilience");
+  });
+});
+
 describe("Video search details", () => {
   it("uses the official YouTube publication dates for every released video", () => {
     expect([...episode.teasers, episode.fullEpisode].map((video) => video.publishedAt)).toEqual([
@@ -100,10 +125,13 @@ describe("Dialogues artwork", () => {
 });
 
 describe("Episode routing", () => {
-  it("serves the episode at /dialogues/episode-001-ai-in-bfsi", () => {
+  it("serves both supplied episodes through the episode route", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(router.matchRoutes("/dialogues/episode-001-ai-in-bfsi").at(-1)?.routeId).toBe(
-      "/dialogues_/$episodeSlug",
-    );
+    for (const path of [
+      "/dialogues/episode-001-ai-in-bfsi",
+      "/dialogues/episode-002-ai-for-environmental-resilience",
+    ]) {
+      expect(router.matchRoutes(path).at(-1)?.routeId).toBe("/dialogues_/$episodeSlug");
+    }
   });
 });

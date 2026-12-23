@@ -16,6 +16,7 @@ import { Route as DialoguesRouteImport } from './routes/dialogues'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DialoguesEpisodeSlugRouteImport } from './routes/dialogues_.$episodeSlug'
+import { Route as InsightsArticleSlugRouteImport } from './routes/insights_.$articleSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const DialoguesEpisodeSlugRoute = DialoguesEpisodeSlugRouteImport.update({
   path: '/dialogues/$episodeSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsArticleSlugRoute = InsightsArticleSlugRouteImport.update({
+  id: '/insights_/$articleSlug',
+  path: '/insights/$articleSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/insights': typeof InsightsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dialogues/$episodeSlug': typeof DialoguesEpisodeSlugRoute
+  '/insights/$articleSlug': typeof InsightsArticleSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/insights': typeof InsightsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dialogues/$episodeSlug': typeof DialoguesEpisodeSlugRoute
+  '/insights/$articleSlug': typeof InsightsArticleSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/insights': typeof InsightsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dialogues_/$episodeSlug': typeof DialoguesEpisodeSlugRoute
+  '/insights_/$articleSlug': typeof InsightsArticleSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/sitemap.xml'
     | '/dialogues/$episodeSlug'
+    | '/insights/$articleSlug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/sitemap.xml'
     | '/dialogues/$episodeSlug'
+    | '/insights/$articleSlug'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/sitemap.xml'
     | '/dialogues_/$episodeSlug'
+    | '/insights_/$articleSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   InsightsRoute: typeof InsightsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   DialoguesEpisodeSlugRoute: typeof DialoguesEpisodeSlugRoute
+  InsightsArticleSlugRoute: typeof InsightsArticleSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DialoguesEpisodeSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/insights_/$articleSlug': {
+      id: '/insights_/$articleSlug'
+      path: '/insights/$articleSlug'
+      fullPath: '/insights/$articleSlug'
+      preLoaderRoute: typeof InsightsArticleSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   InsightsRoute: InsightsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   DialoguesEpisodeSlugRoute: DialoguesEpisodeSlugRoute,
+  InsightsArticleSlugRoute: InsightsArticleSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

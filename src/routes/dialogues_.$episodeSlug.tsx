@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Linkedin, User } from "lucide-react";
-import { Eyebrow } from "@/components/site/editorial";
+import { ComingSoon, Eyebrow } from "@/components/site/editorial";
 import { EpisodeList } from "@/components/site/episode-list";
 import { TeaserCard, VideoFrame, YouTubeLink } from "@/components/site/episode-video";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import {
   videoStructuredData,
   type Episode,
 } from "@/lib/episodes";
+import { findInsight } from "@/lib/insights";
 import { pageUrl, site } from "@/lib/site";
 
 function episodeHead(episode: Episode) {
@@ -187,6 +188,8 @@ function EpisodePage() {
 
       {fullEpisodeLive && <FullEpisode episode={episode} />}
 
+      {episode.relatedInsightSlug && <RelatedInsight slug={episode.relatedInsightSlug} />}
+
       <section className="section site-width" aria-labelledby="teasers-heading">
         <Eyebrow>A preview of the conversation</Eyebrow>
         <h2 id="teasers-heading" className="section-title mt-6">
@@ -195,11 +198,18 @@ function EpisodePage() {
         <p className="section-intro max-w-xl">
           Explore some of the key questions and ideas from our conversation with {guest.name}.
         </p>
-        <div className="mt-11 grid gap-x-9 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          {episode.teasers.map((teaser, index) => (
-            <TeaserCard key={teaser.title} video={teaser} index={index} />
-          ))}
-        </div>
+        {episode.teasers.length > 0 ? (
+          <div className="mt-11 grid gap-x-9 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {episode.teasers.map((teaser, index) => (
+              <TeaserCard key={teaser.title} video={teaser} index={index} />
+            ))}
+          </div>
+        ) : (
+          <ComingSoon
+            title="Episode teasers are on their way."
+            description={`Teasers from our conversation with ${guest.name} will appear here after release.`}
+          />
+        )}
       </section>
 
       {!fullEpisodeLive && <FullEpisode episode={episode} />}
@@ -320,6 +330,31 @@ function EpisodePage() {
         <EpisodeList episodes={otherEpisodes} />
       </section>
     </article>
+  );
+}
+
+function RelatedInsight({ slug }: { slug: string }) {
+  const insight = findInsight(slug);
+  if (!insight) return null;
+  return (
+    <section className="section border-b border-border" aria-labelledby="related-insight-heading">
+      <div className="site-width story-grid items-center">
+        <div>
+          <Eyebrow>Companion Insight</Eyebrow>
+          <h2 id="related-insight-heading" className="section-title">
+            {insight.title}
+          </h2>
+        </div>
+        <div>
+          <p className="section-intro !mt-0">{insight.excerpt}</p>
+          <Button asChild className="editorial-button mt-7">
+            <Link to="/insights/$articleSlug" params={{ articleSlug: insight.slug }}>
+              Read the full article <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </section>
   );
 }
 

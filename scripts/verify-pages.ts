@@ -2,6 +2,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { episodes } from "../src/lib/episodes";
+import { insights } from "../src/lib/insights";
 
 const output = process.argv[2] ?? "dist/client";
 const pages = [
@@ -11,6 +12,7 @@ const pages = [
   "insights/index.html",
   "contact/index.html",
   ...episodes.map((episode) => `dialogues/${episode.slug}/index.html`),
+  ...insights.map((insight) => `insights/${insight.slug}/index.html`),
 ];
 for (const page of pages) {
   let size = 0;
@@ -51,6 +53,7 @@ const publicPaths = [
   "/insights/",
   "/contact/",
   ...episodes.map((episode) => `/dialogues/${episode.slug}/`),
+  ...insights.map((insight) => `/insights/${insight.slug}/`),
 ];
 const missingUrls = publicPaths.filter(
   (path) => !sitemap.includes(`<loc>https://ideafluence.in${path}</loc>`),
