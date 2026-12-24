@@ -9,7 +9,7 @@ const insight = findInsight("harnessing-ai-for-environmental-resilience")!;
 
 describe("Environmental resilience Insight", () => {
   it("publishes the supplied article as the first Insight", () => {
-    expect(insights).toHaveLength(1);
+    expect(insights).toHaveLength(2);
     expect(insight.title).toBe("Harnessing AI for Environmental Resilience");
     expect(insight.deck).toContain("Dr. Surajit Lahiri");
     expect(insight.sections.map((section) => section.title)).toEqual([
@@ -37,7 +37,7 @@ describe("Environmental resilience Insight", () => {
   });
 
   it("shows the day the article first went live and no unconfirmed author", () => {
-    expect(formatDate(insight.publishedAt)).toBe("23 December 2026");
+    expect(formatDate(insight.publishedAt!)).toBe("23 December 2026");
     expect(insight.author).toBeNull();
   });
 
@@ -58,5 +58,20 @@ describe("Environmental resilience Insight", () => {
     expect(
       router.matchRoutes("/insights/harnessing-ai-for-environmental-resilience").at(-1)?.routeId,
     ).toBe("/insights_/$articleSlug");
+  });
+});
+
+describe("Banking companion Insight", () => {
+  const banking = findInsight("navigating-ai-impact-banking-financial-services")!;
+
+  it("connects the supplied newsletter to Episode 001", async () => {
+    const { findEpisode } = await import("@/lib/episodes");
+    expect(banking.relatedEpisodeSlug).toBe("episode-001-ai-in-bfsi");
+    expect(findEpisode(banking.relatedEpisodeSlug)?.relatedInsightSlug).toBe(banking.slug);
+  });
+
+  it("does not claim an unverified first-publication date or personal author", () => {
+    expect(banking.publishedAt).toBeNull();
+    expect(banking.author).toBeNull();
   });
 });

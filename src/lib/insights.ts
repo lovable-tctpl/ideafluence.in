@@ -3,6 +3,8 @@
 import articleImage from "../assets/environmental-resilience.webp.asset.json";
 import articleImageSmall from "../assets/environmental-resilience-768.webp.asset.json";
 import shareImage from "../assets/environmental-resilience-share.jpg.asset.json";
+import bankingImage from "../assets/conversation.webp.asset.json";
+import bankingShareImage from "../assets/conversation-share.jpg.asset.json";
 
 export type InsightSection = {
   title: string;
@@ -20,7 +22,7 @@ export type Insight = {
   shareImage: string;
   relatedEpisodeSlug: string;
   /** When the article first went live on ideafluence.in. */
-  publishedAt: string;
+  publishedAt: string | null;
   /** Confirmed personal author; null shows "Published by Ideafluence" instead. */
   author: string | null;
   introduction: string[];
@@ -28,6 +30,64 @@ export type Insight = {
 };
 
 export const insights: Insight[] = [
+  {
+    slug: "navigating-ai-impact-banking-financial-services",
+    title: "Navigating AI's Impact in Banking and Financial Services",
+    deck: "Exploring trust, decision-making, and the future of finance with Dr. Siddhartha Pappala",
+    excerpt:
+      "A perspective on AI in banking: accountability, customer trust, the human side of financial decisions and investment in real needs.",
+    metaDescription:
+      "Explore AI in banking and financial services with Dr. Siddhartha Pappala: decision-making, customer trust, accountability and smarter AI investments.",
+    category: "AI & Intelligence",
+    image: {
+      url: bankingImage.url,
+      smallUrl: bankingImage.url,
+      alt: "Two chairs and microphones ready for a thoughtful conversation",
+      width: 1448,
+      height: 1086,
+    },
+    shareImage: bankingShareImage.url,
+    relatedEpisodeSlug: "episode-001-ai-in-bfsi",
+    // Set only after the article's first public deployment is verified.
+    publishedAt: null,
+    author: null,
+    introduction: [
+      "In this episode of Ideafluence Dialogues, Sunil Tiwari delves into the transformative role of AI in banking and financial services with Dr. Siddhartha Pappala. Together, they explore how AI is reshaping decision-making processes in financial institutions, enhancing customer trust, and impacting the workforce.",
+    ],
+    sections: [
+      {
+        title: "The Role of AI in Decision-Making",
+        paragraphs: [
+          "Dr. Pappala shares insights from his decade-long experience in the financial sector, having worked both within banks and as a consultant. He highlights a crucial lesson: decisions in finance are not solely based on numbers but also on the people behind them. \"In any financial institution, people naturally ask, 'If this goes wrong, who will answer for it?'\" he notes, emphasizing the importance of accountability in financial decision-making.",
+        ],
+      },
+      {
+        title: "Understanding the Human Element",
+        paragraphs: [
+          'Dr. Pappala\'s doctoral research examined the psychological drivers behind loan decisions among working professionals in India. He discovered that factors such as family opinions and personal control significantly influence financial decisions. "Every loan application is a person with hopes and worries," he explains. As AI systems integrate into finance, the emotional aspect of decision-making must not be overlooked. "An AI system can be technically brilliant and still not work if it ignores how people feel."',
+        ],
+      },
+      {
+        title: "The Current State of AI Adoption",
+        paragraphs: [
+          'The conversation shifts to the state of AI adoption in the banking sector. Dr. Pappala indicates that while back-office AI applications are advancing rapidly, customer-facing AI solutions are still in their infancy. "Behind the scenes, AI is already doing a lot of solid work... but direct customer interactions are being approached cautiously."',
+        ],
+      },
+      {
+        title: "The Push for AI Integration",
+        paragraphs: [
+          'Both fear of falling behind and genuine business needs drive organizations to adopt AI. Dr. Pappala highlights that while organizations are experimenting with AI, they are also focusing on solving real customer problems. "When AI is aimed at real needs, it delivers real value," he asserts, reflecting a shift from the fear of missing out to a focus on customer-centric solutions.',
+        ],
+      },
+      {
+        title: "Ensuring Smart Investments in AI",
+        paragraphs: [
+          'As companies navigate the pressure to adopt AI, Dr. Pappala stresses the importance of aligning investments with specific problems rather than chasing trends. "Better organizations decide which AI use cases deserve money and attention based on a clear understanding of their needs," he advises.',
+          "In this insightful discussion, Dr. Siddhartha Pappala provides a nuanced view of AI’s role in finance, urging a balanced approach that respects both technological advancement and the human elements of decision-making.",
+        ],
+      },
+    ],
+  },
   {
     slug: "harnessing-ai-for-environmental-resilience",
     title: "Harnessing AI for Environmental Resilience",

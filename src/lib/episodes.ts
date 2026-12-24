@@ -58,6 +58,7 @@ export const series = {
 export const episodes: Episode[] = [
   {
     slug: "episode-001-ai-in-bfsi",
+    relatedInsightSlug: "navigating-ai-impact-banking-financial-services",
     number: "001",
     title: "AI in BFSI: From Digital Transformation to Intelligent Banking",
     guest: {

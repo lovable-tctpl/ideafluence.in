@@ -40,7 +40,9 @@
 - [x] Copy-link and sharing links on episode and article pages; footer-linked Privacy page.
 - [x] Episode 001 chapters from YouTube, labelled as automatic.
 - [ ] Transcripts for both episodes and Episode 002 chapters await reviewed files from Sunil.
-- [ ] Episode 001 companion article awaits approved text or its transcript.
+- [x] Episode 001 companion Insight added from Sunil’s supplied newsletter, with reciprocal episode links.
+- [ ] Banking article: KPMG affiliation awaits Sunil’s confirmation; omitted meanwhile.
+- [ ] Banking article: first-publication date awaits verified public deployment; not guessed.
 - [ ] Further episodes await approved editorial material.
 - [x] Verification: live sitemap, canonical addresses, full episode embed and Google Analytics measurement confirmed; home and Episode 001 each scored 100 SEO and 87 mobile performance in Lighthouse.
 - [ ] Deployment: confirm this update on ideafluence.in after the next GitHub publishing run.

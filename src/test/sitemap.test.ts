@@ -11,6 +11,7 @@ const publicPaths = [
   "/dialogues/episode-002-ai-for-environmental-resilience/",
   "/insights/",
   "/insights/harnessing-ai-for-environmental-resilience/",
+  "/insights/navigating-ai-impact-banking-financial-services/",
   "/privacy/",
 ];
 

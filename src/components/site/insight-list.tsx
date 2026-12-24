@@ -24,7 +24,8 @@ export function InsightList({ insights }: { insights: Insight[] }) {
                 {insight.excerpt}
               </span>
               <span className="mt-4 block text-xs text-muted-foreground">
-                {formatDate(insight.publishedAt)} · {readingMinutes(insight)} min read
+                {insight.publishedAt ? `${formatDate(insight.publishedAt)} · ` : ""}
+                {readingMinutes(insight)} min read
               </span>
               <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold">
                 Read the perspective <ArrowUpRight className="size-3" aria-hidden="true" />

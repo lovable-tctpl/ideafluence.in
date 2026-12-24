@@ -20,7 +20,12 @@ function insightHead(insight: Insight) {
   );
   return {
     ...head,
-    meta: [...head.meta, { property: "article:published_time", content: insight.publishedAt }],
+    meta: [
+      ...head.meta,
+      ...(insight.publishedAt
+        ? [{ property: "article:published_time", content: insight.publishedAt }]
+        : []),
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -32,7 +37,7 @@ function insightHead(insight: Insight) {
           articleSection: insight.category,
           url,
           image,
-          datePublished: insight.publishedAt,
+          ...(insight.publishedAt ? { datePublished: insight.publishedAt } : {}),
           ...(insight.author ? { author: { "@type": "Person", name: insight.author } } : {}),
           publisher: { "@type": "Organization", name: site.name, url: pageUrl("/") },
         }),
@@ -120,8 +125,12 @@ function InsightPage() {
             </p>
             <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-xs text-paper/80">
               <span>{insight.author ? `By ${insight.author}` : `Published by ${site.name}`}</span>
-              <span aria-hidden="true">·</span>
-              <time dateTime={insight.publishedAt}>{formatDate(insight.publishedAt)}</time>
+              {insight.publishedAt && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={insight.publishedAt}>{formatDate(insight.publishedAt)}</time>
+                </>
+              )}
               <span aria-hidden="true">·</span>
               <span>{minutes} min read</span>
             </p>
@@ -137,7 +146,11 @@ function InsightPage() {
       <section className="section site-width" aria-label="Article introduction image">
         <img
           src={insight.image.url}
-          srcSet={`${insight.image.smallUrl} 768w, ${insight.image.url} 1440w`}
+          srcSet={
+            insight.image.smallUrl !== insight.image.url
+              ? `${insight.image.smallUrl} 768w, ${insight.image.url} ${insight.image.width}w`
+              : undefined
+          }
           sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 112px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
           alt={insight.image.alt}
           width={insight.image.width}
