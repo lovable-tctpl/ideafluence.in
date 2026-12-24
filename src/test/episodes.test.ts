@@ -78,7 +78,7 @@ describe("Episode 002 release state", () => {
 
   it("uses the nine supplied Instagram shorts in order instead of YouTube teasers", () => {
     expect(secondEpisode.teasers).toEqual([]);
-    expect(secondEpisode.instagramShorts).toEqual([
+    expect(secondEpisode.instagramShorts?.map((short) => short.url)).toEqual([
       "https://www.instagram.com/ideafluence2027/reel/DhUby0xqkXe/",
       "https://www.instagram.com/ideafluence2027/reel/DhUboNRKv8P/",
       "https://www.instagram.com/ideafluence2027/reel/DhUbfR9KoOO/",

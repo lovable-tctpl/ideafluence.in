@@ -205,20 +205,20 @@ function EpisodePage() {
               Watch these short clips on Instagram. Each link opens in a new tab.
             </p>
             <ol className="mt-11 grid list-none gap-x-9 gap-y-6 p-0 md:grid-cols-2 lg:grid-cols-3">
-              {instagramShorts.map((url, index) => (
-                <li key={url} className="min-w-0 border-t border-border">
+              {instagramShorts.map((short, index) => (
+                <li key={short.url} className="min-w-0 border-t border-border">
                   <a
-                    href={url}
+                    href={short.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex min-h-28 items-center justify-between gap-4 py-6 text-foreground hover:text-accent"
                   >
                     <span className="min-w-0">
                       <span className="flex items-center gap-2 text-[10px] font-semibold uppercase text-accent">
-                        <Instagram className="size-4 shrink-0" aria-hidden="true" /> Instagram
+                        <Instagram className="size-4 shrink-0" aria-hidden="true" /> Instagram · Short {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="mt-3 block font-editorial text-2xl">
-                        Short {String(index + 1).padStart(2, "0")}
+                        {short.title}
                       </span>
                       <span className="mt-3 block text-xs underline underline-offset-4">
                         Watch on Instagram

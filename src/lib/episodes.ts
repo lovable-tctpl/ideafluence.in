@@ -34,7 +34,7 @@ export type Episode = {
   metaDescription: string;
   shareImage: string;
   teasers: EpisodeVideo[];
-  instagramShorts?: string[];
+  instagramShorts?: { url: string; title: string }[];
   fullEpisode: EpisodeVideo & { summary: string[] | null };
   themes: string[];
   relatedInsightSlug?: string;
@@ -144,15 +144,42 @@ export const episodes: Episode[] = [
     shareImage: environmentalShareImage.url,
     teasers: [],
     instagramShorts: [
-      "https://www.instagram.com/ideafluence2027/reel/DhUby0xqkXe/",
-      "https://www.instagram.com/ideafluence2027/reel/DhUboNRKv8P/",
-      "https://www.instagram.com/ideafluence2027/reel/DhUbfR9KoOO/",
-      "https://www.instagram.com/ideafluence2027/reel/DhUazmnK6Qa/",
-      "https://www.instagram.com/ideafluence2027/reel/DhUapbgKN74/",
-      "https://www.instagram.com/ideafluence2027/reel/DhUaeXTqNFE/",
-      "https://www.instagram.com/ideafluence2027/reel/DhUaKDbqh_S/",
-      "https://www.instagram.com/ideafluence2027/reel/DhUZ-z2Kdp1/",
-      "https://www.instagram.com/ideafluence2027/reel/DhUWtmcqz2w/",
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUby0xqkXe/",
+        title: "A 14-minute warning saved 900+ students",
+      },
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUboNRKv8P/",
+        title: "AI flood forecasts still need local expertise",
+      },
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUbfR9KoOO/",
+        title: "Can AI help protect Majuli from erosion ?",
+      },
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUazmnK6Qa/",
+        title: "Can AI protect nature without harming it?",
+      },
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUapbgKN74/",
+        title: "How Sensors could buy time on a landslide-prone road?",
+      },
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUaeXTqNFE/",
+        title: "How to calculate the roi of prevention?",
+      },
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUaKDbqh_S/",
+        title: "Millions got farm advisories - but could they use them?",
+      },
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUZ-z2Kdp1/",
+        title: "What environmental ai actually does?",
+      },
+      {
+        url: "https://www.instagram.com/ideafluence2027/reel/DhUWtmcqz2w/",
+        title: "When multiple hazards compete, what should you protect first?",
+      },
     ],
     fullEpisode: {
       title: "Harnessing AI for Environmental Resilience",
