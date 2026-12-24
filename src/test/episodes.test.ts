@@ -57,10 +57,13 @@ describe("Episode 002 release state", () => {
     });
   });
 
-  it("keeps the full episode and teasers unavailable until official links are supplied", () => {
-    expect(secondEpisode.fullEpisode.youtubeUrl).toBeNull();
-    expect(secondEpisode.fullEpisode.status).toBe("pending");
-    expect(playableVideoId(secondEpisode.fullEpisode)).toBeNull();
+  it("releases the full episode using the supplied YouTube link", () => {
+    expect(secondEpisode.fullEpisode.youtubeUrl).toBe("https://www.youtube.com/watch?v=ZbWGjyjXPAI");
+    expect(secondEpisode.fullEpisode.status).toBe("public");
+    expect(playableVideoId(secondEpisode.fullEpisode)).toBe("ZbWGjyjXPAI");
+  });
+
+  it("keeps teasers unavailable until official links are supplied", () => {
     expect(secondEpisode.teasers).toEqual([]);
   });
 

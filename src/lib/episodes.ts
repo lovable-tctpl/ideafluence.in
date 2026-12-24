@@ -136,10 +136,9 @@ export const episodes: Episode[] = [
     teasers: [],
     fullEpisode: {
       title: "Harnessing AI for Environmental Resilience",
-      description:
-        "The full conversation with Dr. Surajit Lahiri will be available here after its release.",
-      youtubeUrl: null,
-      status: "pending",
+      description: "Watch our complete conversation with Dr. Surajit Lahiri.",
+      youtubeUrl: "https://www.youtube.com/watch?v=ZbWGjyjXPAI",
+      status: "public",
       publishedAt: null,
       summary: null,
     },
