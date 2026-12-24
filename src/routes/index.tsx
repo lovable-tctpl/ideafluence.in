@@ -186,7 +186,7 @@ function Index() {
                   Explore Dialogues <ArrowUpRight />
                 </Link>
               </Button>
-              <span className="status">Coming soon</span>
+              <span className="status">Episodes available now</span>
             </div>
           </div>
           <div className="feature-image">

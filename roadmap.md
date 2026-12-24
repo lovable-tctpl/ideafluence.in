@@ -1,5 +1,7 @@
 # Ideafluence website
 
+- [x] Correct released-episode notices on Home and Dialogues, add Contact social links, update Insights search description, and add Episode 002's official YouTube publication timestamp.
+
 - [x] Update official YouTube and Instagram links in the footer and YouTube on Dialogues; keep unreleased episodes and Spotify coming soon.
 - [x] Establish approved editorial design and imagery.
 - [x] Build Home, About, Dialogues, Insights and Contact.

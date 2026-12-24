@@ -54,7 +54,7 @@ function Dialogues() {
             fetchPriority="high"
           />
           <div className="feature-caption">
-            <span className="status">Coming soon</span>
+            <span className="status">Episodes available now</span>
           </div>
         </div>
         <div>

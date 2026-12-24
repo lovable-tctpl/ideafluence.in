@@ -115,6 +115,15 @@ describe("Video search details", () => {
       embedUrl: "https://www.youtube-nocookie.com/embed/a8ItxtF4mPY",
     });
   });
+  it("includes Episode 002 video search details using its official YouTube feed timestamp", () => {
+    const secondEpisode = findEpisode("episode-002-ai-for-environmental-resilience")!;
+    expect(videoStructuredData(secondEpisode.fullEpisode)).toMatchObject({
+      "@type": "VideoObject",
+      uploadDate: "2026-12-24T07:24:49+00:00",
+      contentUrl: "https://www.youtube.com/watch?v=ZbWGjyjXPAI",
+      embedUrl: "https://www.youtube-nocookie.com/embed/ZbWGjyjXPAI",
+    });
+  });
   it("omits video search details when no authoritative publication date is known", () =>
     expect(
       videoStructuredData({

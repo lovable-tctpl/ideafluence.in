@@ -13,7 +13,7 @@ export const Route = createFileRoute("/insights")({
   head: () =>
     pageHead(
       "AI, Leadership & Technology Insights | Ideafluence",
-      "Perspectives and analysis on AI, leadership, technology, business and society. New Ideafluence Insights are coming soon.",
+      "Read Ideafluence Insights on AI, leadership, technology, business and society, including how AI can support environmental resilience and early warnings.",
       "/insights",
       shareImage.url,
     ),

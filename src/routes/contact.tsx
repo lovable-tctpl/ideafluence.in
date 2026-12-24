@@ -74,7 +74,25 @@ function Contact() {
             <p className="mt-3">
               <MailLink href={`mailto:${site.contactEmail}`}>{site.contactEmail}</MailLink>
             </p>
-            <p className="section-intro mt-3 text-xs">Social profiles will be available soon.</p>
+            <nav aria-label="Connect on social media" className="mt-4 flex flex-wrap gap-5">
+              {[
+                { label: "YouTube", url: site.youtubeUrl },
+                { label: "LinkedIn", url: site.linkedinUrl },
+                { label: "Instagram", url: site.instagramUrl },
+              ].map(({ label, url }) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs underline underline-offset-4"
+                >
+                  {label}
+                  <ArrowUpRight className="size-3" aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
         <form className="contact-form" onSubmit={submit}>

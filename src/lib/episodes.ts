@@ -186,7 +186,7 @@ export const episodes: Episode[] = [
       description: "Watch our complete conversation with Dr. Surajit Lahiri.",
       youtubeUrl: "https://www.youtube.com/watch?v=ZbWGjyjXPAI",
       status: "public",
-      publishedAt: null,
+      publishedAt: "2026-12-24T07:24:49+00:00",
       summary: null,
     },
     themes: [
