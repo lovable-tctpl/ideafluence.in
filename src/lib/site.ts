@@ -91,6 +91,29 @@ export function pageHead(
     links: [{ rel: "canonical", href: url }],
   };
 }
+/** "17 December 2026" in India time, so the server and every browser print the same day. */
+export function formatDate(timestamp: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(timestamp));
+}
+/** Plain share links: nothing from these services loads until a visitor opens one. */
+export function shareLinks(title: string, url: string) {
+  const text = encodeURIComponent(title);
+  const address = encodeURIComponent(url);
+  return [
+    {
+      label: "LinkedIn",
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${address}`,
+      newTab: true,
+    },
+    { label: "WhatsApp", href: `https://wa.me/?text=${text}%20${address}`, newTab: true },
+    { label: "Email", href: `mailto:?subject=${text}&body=${address}`, newTab: false },
+  ];
+}
 export type Theme = "light" | "dark";
 export function resolveTheme(saved: string | null, prefersDark: boolean): Theme {
   return saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";

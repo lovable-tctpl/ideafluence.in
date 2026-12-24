@@ -27,6 +27,7 @@ export default defineConfig({
       { path: "/dialogues" },
       { path: "/insights" },
       { path: "/contact" },
+      { path: "/privacy" },
       // Every episode and Insight in the central lists gets its own static page.
       ...episodes.map((episode) => ({ path: `/dialogues/${episode.slug}` })),
       ...insights.map((insight) => ({ path: `/insights/${insight.slug}` })),

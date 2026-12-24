@@ -3,8 +3,19 @@ import { ArrowUpRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { playableVideoId, type EpisodeVideo } from "@/lib/episodes";
 
+/** A chapter the visitor picked. `request` changes on every pick, so the same one can restart. */
+export type VideoSeek = { seconds: number; request: number };
+
 /** 16:9 frame: a thumbnail that loads the privacy-enhanced player only when pressed. */
-export function VideoFrame({ video, eager = false }: { video: EpisodeVideo; eager?: boolean }) {
+export function VideoFrame({
+  video,
+  eager = false,
+  seek = null,
+}: {
+  video: EpisodeVideo;
+  eager?: boolean;
+  seek?: VideoSeek | null;
+}) {
   const id = playableVideoId(video);
   const [playing, setPlaying] = useState(false);
   const [sharp, setSharp] = useState(true);
@@ -23,12 +34,13 @@ export function VideoFrame({ video, eager = false }: { video: EpisodeVideo; eage
       </div>
     );
   }
-  if (playing) {
+  if (playing || seek) {
     return (
       <div className="aspect-video bg-ink">
         <iframe
+          key={seek?.request ?? 0}
           className="size-full"
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${seek ? `&start=${seek.seconds}` : ""}`}
           title={video.title}
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

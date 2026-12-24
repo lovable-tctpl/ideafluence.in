@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -145,7 +145,10 @@ function Contact() {
             </Button>
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
               Your email app opens with the message ready to send. Nothing is stored or sent by this
-              website.
+              website.{" "}
+              <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">
+                How we handle privacy
+              </Link>
             </p>
           </div>
           {notice && (

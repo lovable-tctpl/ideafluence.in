@@ -1,10 +1,18 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Instagram, Linkedin, User } from "lucide-react";
 import { ComingSoon, Eyebrow } from "@/components/site/editorial";
 import { EpisodeList } from "@/components/site/episode-list";
-import { TeaserCard, VideoFrame, YouTubeLink } from "@/components/site/episode-video";
+import {
+  TeaserCard,
+  VideoFrame,
+  YouTubeLink,
+  type VideoSeek,
+} from "@/components/site/episode-video";
+import { ShareControls } from "@/components/site/share-controls";
 import { Button } from "@/components/ui/button";
 import {
+  chapterTime,
   episodes,
   findEpisode,
   playableVideoId,
@@ -13,7 +21,7 @@ import {
   type Episode,
 } from "@/lib/episodes";
 import { findInsight } from "@/lib/insights";
-import { pageUrl, site } from "@/lib/site";
+import { formatDate, pageUrl, site } from "@/lib/site";
 
 function episodeHead(episode: Episode) {
   const title = `${episode.title} | ${series.name}`;
@@ -49,6 +57,9 @@ function episodeHead(episode: Episode) {
           url,
           image,
           episodeNumber: Number(episode.number),
+          ...(playableVideoId(episode.fullEpisode) && episode.fullEpisode.publishedAt
+            ? { datePublished: episode.fullEpisode.publishedAt }
+            : {}),
           partOfSeries: {
             "@type": "PodcastSeries",
             name: series.name,
@@ -392,8 +403,14 @@ function RelatedInsight({ slug }: { slug: string }) {
 }
 
 function FullEpisode({ episode }: { episode: Episode }) {
-  const { fullEpisode, guest } = episode;
+  const { fullEpisode, guest, chapters } = episode;
   const live = playableVideoId(fullEpisode) !== null;
+  const player = useRef<HTMLDivElement>(null);
+  const [seek, setSeek] = useState<VideoSeek | null>(null);
+  const playFrom = (seconds: number) => {
+    setSeek((previous) => ({ seconds, request: (previous?.request ?? 0) + 1 }));
+    player.current?.scrollIntoView({ block: "center" });
+  };
   return (
     <section className="section bg-secondary" aria-labelledby="full-episode-heading">
       <div className="site-width">
@@ -403,9 +420,21 @@ function FullEpisode({ episode }: { episode: Episode }) {
         </h2>
         {live ? (
           <div className="mt-10 max-w-5xl">
-            <VideoFrame video={fullEpisode} eager />
+            <div ref={player}>
+              <VideoFrame video={fullEpisode} eager seek={seek} />
+            </div>
             <h3 className="mt-7 font-editorial text-3xl font-normal">{episode.title}</h3>
-            <p className="mt-3 text-[13px] text-muted-foreground">Featuring {guest.name}</p>
+            <p className="mt-3 text-[13px] text-muted-foreground">
+              Featuring {guest.name}
+              {fullEpisode.publishedAt && (
+                <>
+                  {" · Published "}
+                  <time dateTime={fullEpisode.publishedAt}>
+                    {formatDate(fullEpisode.publishedAt)}
+                  </time>
+                </>
+              )}
+            </p>
             {fullEpisode.summary && (
               <div className="prose mt-6 max-w-3xl">
                 {fullEpisode.summary.map((paragraph) => (
@@ -416,6 +445,38 @@ function FullEpisode({ episode }: { episode: Episode }) {
             <div className="mt-5">
               <YouTubeLink video={fullEpisode} />
             </div>
+            {chapters && (
+              <div className="mt-10 border-t border-border pt-8">
+                <h3 className="font-editorial text-2xl font-normal">Chapters</h3>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  Select a chapter to play from that point.
+                  {chapters.source === "youtube-auto" &&
+                    " Chapter titles and times are generated automatically by YouTube."}
+                </p>
+                <ol className="mt-5 grid list-none gap-x-12 p-0 md:grid-cols-2">
+                  {chapters.items.map((chapter) => (
+                    <li key={chapter.seconds} className="border-b border-border">
+                      <button
+                        type="button"
+                        onClick={() => playFrom(chapter.seconds)}
+                        className="grid min-h-12 w-full cursor-pointer grid-cols-[56px_minmax(0,1fr)] items-baseline gap-3 py-3 text-left text-[13px] hover:underline hover:underline-offset-4"
+                      >
+                        <span className="font-semibold tabular-nums">
+                          {chapterTime(chapter.seconds)}
+                        </span>
+                        <span>{chapter.title}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            <ShareControls
+              className="mt-10"
+              label="Share this episode"
+              title={`${episode.title} | ${series.name}`}
+              url={pageUrl(`/dialogues/${episode.slug}`)}
+            />
           </div>
         ) : (
           <div className="coming-soon">

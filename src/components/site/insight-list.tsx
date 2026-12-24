@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import type { Insight } from "@/lib/insights";
+import { readingMinutes, type Insight } from "@/lib/insights";
+import { formatDate } from "@/lib/site";
 
 export function InsightList({ insights }: { insights: Insight[] }) {
   return (
@@ -21,6 +22,9 @@ export function InsightList({ insights }: { insights: Insight[] }) {
               </span>
               <span className="mt-4 block max-w-2xl text-[13px] leading-7 text-muted-foreground">
                 {insight.excerpt}
+              </span>
+              <span className="mt-4 block text-xs text-muted-foreground">
+                {formatDate(insight.publishedAt)} · {readingMinutes(insight)} min read
               </span>
               <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold">
                 Read the perspective <ArrowUpRight className="size-3" aria-hidden="true" />

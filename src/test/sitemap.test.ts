@@ -11,6 +11,7 @@ const publicPaths = [
   "/dialogues/episode-002-ai-for-environmental-resilience/",
   "/insights/",
   "/insights/harnessing-ai-for-environmental-resilience/",
+  "/privacy/",
 ];
 
 describe("sitemap XML", () => {
@@ -22,6 +23,7 @@ describe("sitemap XML", () => {
       "/contact",
       "/dialogues",
       "/insights",
+      "/privacy",
     ]);
     expect(isSitemapRouteIncluded(router.routesById["/dialogues_/$episodeSlug"])).toBe(true);
     expect(isSitemapRouteIncluded(router.routesById["/insights_/$articleSlug"])).toBe(true);

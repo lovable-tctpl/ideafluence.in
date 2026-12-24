@@ -1,7 +1,8 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
-import { findInsight, insights } from "@/lib/insights";
+import { findInsight, insights, readingMinutes, sectionId } from "@/lib/insights";
+import { formatDate } from "@/lib/site";
 import { routeTree } from "@/routeTree.gen";
 
 const insight = findInsight("harnessing-ai-for-environmental-resilience")!;
@@ -33,6 +34,23 @@ describe("Environmental resilience Insight", () => {
     expect(insight.image.url).toMatch(/environmental-resilience\.webp$/);
     expect(insight.image.smallUrl).toMatch(/environmental-resilience-768\.webp$/);
     expect(insight.shareImage).toMatch(/environmental-resilience-share\.jpg$/);
+  });
+
+  it("shows the day the article first went live and no unconfirmed author", () => {
+    expect(formatDate(insight.publishedAt)).toBe("23 December 2026");
+    expect(insight.author).toBeNull();
+  });
+
+  it("estimates reading time at 200 words a minute, rounded up", () => {
+    const words = (count: number) => Array(count).fill("word").join(" ");
+    expect(readingMinutes({ introduction: [words(200)], sections: [] })).toBe(1);
+    expect(readingMinutes({ introduction: [words(201)], sections: [] })).toBe(2);
+  });
+
+  it("gives every section its own contents link", () => {
+    const ids = insight.sections.map((section) => sectionId(section.title));
+    expect(new Set(ids).size).toBe(insight.sections.length);
+    expect(ids[1]).toBe("dr-lahiris-insights-on-environmental-challenges");
   });
 
   it("serves the article at its own Insights address", () => {

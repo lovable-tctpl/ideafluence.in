@@ -2,7 +2,10 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import {
+  chapterTime,
+  episodes,
   findEpisode,
+  latestEpisodes,
   playableVideoId,
   series,
   videoStructuredData,
@@ -71,7 +74,9 @@ describe("Episode 002 release state", () => {
   });
 
   it("releases the full episode using the supplied YouTube link", () => {
-    expect(secondEpisode.fullEpisode.youtubeUrl).toBe("https://www.youtube.com/watch?v=ZbWGjyjXPAI");
+    expect(secondEpisode.fullEpisode.youtubeUrl).toBe(
+      "https://www.youtube.com/watch?v=ZbWGjyjXPAI",
+    );
     expect(secondEpisode.fullEpisode.status).toBe("public");
     expect(playableVideoId(secondEpisode.fullEpisode)).toBe("ZbWGjyjXPAI");
   });
@@ -171,4 +176,35 @@ describe("Episode routing", () => {
       expect(router.matchRoutes(path).at(-1)?.routeId).toBe("/dialogues_/$episodeSlug");
     }
   });
+});
+
+describe("Latest Dialogues on Home", () => {
+  it("shows released episodes newest first", () =>
+    expect(latestEpisodes(2).map((item) => item.number)).toEqual(["002", "001"]));
+  it("leaves out an episode whose full video is not released", () => {
+    const pending = {
+      ...episodes[1]!,
+      fullEpisode: { ...episodes[1]!.fullEpisode, status: "pending" as const },
+    };
+    expect(latestEpisodes(2, [episodes[0]!, pending]).map((item) => item.number)).toEqual(["001"]);
+  });
+});
+
+describe("Episode chapters", () => {
+  it("matches the times YouTube shows for Episode 001 and marks them as automatic", () => {
+    expect(episode.chapters?.source).toBe("youtube-auto");
+    expect(episode.chapters?.items.map((chapter) => chapterTime(chapter.seconds))).toEqual([
+      "0:00",
+      "2:57",
+      "9:03",
+      "15:45",
+      "24:43",
+      "32:55",
+      "40:23",
+      "49:50",
+      "1:00:16",
+    ]);
+  });
+  it("shows no chapters for Episode 002 until verified ones exist", () =>
+    expect(findEpisode("episode-002-ai-for-environmental-resilience")!.chapters).toBeUndefined());
 });

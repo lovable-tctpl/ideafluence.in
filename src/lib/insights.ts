@@ -19,6 +19,10 @@ export type Insight = {
   image: { url: string; smallUrl: string; alt: string; width: number; height: number };
   shareImage: string;
   relatedEpisodeSlug: string;
+  /** When the article first went live on ideafluence.in. */
+  publishedAt: string;
+  /** Confirmed personal author; null shows "Published by Ideafluence" instead. */
+  author: string | null;
   introduction: string[];
   sections: InsightSection[];
 };
@@ -42,6 +46,8 @@ export const insights: Insight[] = [
     },
     shareImage: shareImage.url,
     relatedEpisodeSlug: "episode-002-ai-for-environmental-resilience",
+    publishedAt: "2026-12-23T16:10:04+00:00",
+    author: null,
     introduction: [
       "In our latest dialogue, we dive deep into the transformative role of artificial intelligence in environmental protection. With climate change escalating, how can technology not only monitor but also predict and prevent environmental disasters? This conversation with Dr. Surajit Lahiri, a leader in environmental AI, sheds light on innovative solutions amidst growing challenges.",
     ],
@@ -81,6 +87,29 @@ export const insights: Insight[] = [
     ],
   },
 ];
+
+const WORDS_PER_MINUTE = 200;
+
+/** Whole minutes to read the article's introduction and sections, never less than one. */
+export function readingMinutes(insight: Pick<Insight, "introduction" | "sections">): number {
+  const words = [
+    ...insight.introduction,
+    ...insight.sections.flatMap((section) => [section.title, ...section.paragraphs]),
+  ]
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+}
+
+/** The address of a section inside its article, such as "the-path-forward". */
+export function sectionId(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 export function findInsight(slug: string): Insight | null {
   return insights.find((insight) => insight.slug === slug) ?? null;

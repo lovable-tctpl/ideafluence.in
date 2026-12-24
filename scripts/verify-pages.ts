@@ -11,6 +11,7 @@ const pages = [
   "dialogues/index.html",
   "insights/index.html",
   "contact/index.html",
+  "privacy/index.html",
   ...episodes.map((episode) => `dialogues/${episode.slug}/index.html`),
   ...insights.map((insight) => `insights/${insight.slug}/index.html`),
 ];
@@ -34,7 +35,8 @@ for (const page of pages) {
     process.exit(1);
   }
   const shareImages = html.match(/<meta property="og:image"[^>]*>/g) ?? [];
-  if (shareImages.length !== 1) {
+  // Privacy shows no picture, so it names none for sharing.
+  if (shareImages.length !== (page === "privacy/index.html" ? 0 : 1)) {
     console.error(`Wrong or missing sharing image on ${page}`);
     process.exit(1);
   }
@@ -52,6 +54,7 @@ const publicPaths = [
   "/dialogues/",
   "/insights/",
   "/contact/",
+  "/privacy/",
   ...episodes.map((episode) => `/dialogues/${episode.slug}/`),
   ...insights.map((insight) => `/insights/${insight.slug}/`),
 ];

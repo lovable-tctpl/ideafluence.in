@@ -33,11 +33,12 @@ use the editor.
 
 ## Project architecture
 
-- Keep the five main TanStack leaf routes plus reusable sibling detail routes for episodes (dialogues_.$episodeSlug.tsx) and Insights (insights_.$articleSlug.tsx), with a shared root shell; every page needs distinct metadata and consistent navigation.
+- Keep the five main TanStack leaf routes, a footer-linked privacy.tsx and reusable sibling detail routes for episodes (dialogues_.$episodeSlug.tsx) and Insights (insights_.$articleSlug.tsx), with a shared root shell; every page needs distinct metadata and consistent navigation.
 - Keep shared content, theme resolution and configurable contact destination in the browser-safe site module; no backend is needed for this static publication.
 - Theme preference is the only locally persisted state; initialize after hydration to keep server and browser markup consistent.
 - Use a configurable mailto contact destination and honest unconfigured states; never simulate delivery.
 - Publish only supplied editorial data; keep unreleased videos and unavailable article categories in honest coming-soon states instead of demo content.
+- Update privacy.tsx whenever a tracker, embed, outside asset host or browser storage is added or removed, because it names each one.
 - Prerender every public page and /sitemap.xml with automatic discovery disabled; content is static and identical for every visitor.
 - Hosting is GitHub Pages via .github/workflows/deploy-pages.yml; explicitly set Nitro output to dist/client in vite.config.ts and verify every prerendered page and the sitemap before upload, because external runners otherwise default to .output/public. Router uses trailingSlash "preserve" so subfolder prerender (/about/index.html) succeeds.
 - Run scripts/export-assets.ts after external builds to copy pointer media from the public Lovable asset host into matching static paths; GitHub Pages cannot serve Lovable's asset proxy, so validate content type and byte size before publishing.

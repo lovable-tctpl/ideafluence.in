@@ -1,23 +1,26 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/site/editorial";
+import { ShareControls } from "@/components/site/share-controls";
 import { Button } from "@/components/ui/button";
 import { findEpisode, playableVideoId } from "@/lib/episodes";
-import { findInsight, type Insight } from "@/lib/insights";
-import { pageHead, pageUrl, site } from "@/lib/site";
+import { findInsight, readingMinutes, sectionId, type Insight } from "@/lib/insights";
+import { formatDate, pageHead, pageUrl, site } from "@/lib/site";
 
 function insightHead(insight: Insight) {
   const path = `/insights/${insight.slug}`;
   const url = pageUrl(path);
   const image = `${site.url}${insight.shareImage}`;
+  const head = pageHead(
+    `${insight.title} | Ideafluence Insights`,
+    insight.metaDescription,
+    path,
+    insight.shareImage,
+    "article",
+  );
   return {
-    ...pageHead(
-      `${insight.title} | Ideafluence Insights`,
-      insight.metaDescription,
-      path,
-      insight.shareImage,
-      "article",
-    ),
+    ...head,
+    meta: [...head.meta, { property: "article:published_time", content: insight.publishedAt }],
     scripts: [
       {
         type: "application/ld+json",
@@ -29,6 +32,8 @@ function insightHead(insight: Insight) {
           articleSection: insight.category,
           url,
           image,
+          datePublished: insight.publishedAt,
+          ...(insight.author ? { author: { "@type": "Person", name: insight.author } } : {}),
           publisher: { "@type": "Organization", name: site.name, url: pageUrl("/") },
         }),
       },
@@ -92,6 +97,7 @@ function Missing({ title, text }: { title: string; text: string }) {
 function InsightPage() {
   const { insight } = Route.useLoaderData();
   const episode = findEpisode(insight.relatedEpisodeSlug);
+  const minutes = readingMinutes(insight);
   const episodeLive = episode ? playableVideoId(episode.fullEpisode) !== null : false;
 
   return (
@@ -111,6 +117,13 @@ function InsightPage() {
             </h1>
             <p className="mt-6 max-w-3xl font-editorial text-xl text-gold md:text-2xl">
               {insight.deck}
+            </p>
+            <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-xs text-paper/80">
+              <span>{insight.author ? `By ${insight.author}` : `Published by ${site.name}`}</span>
+              <span aria-hidden="true">·</span>
+              <time dateTime={insight.publishedAt}>{formatDate(insight.publishedAt)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{minutes} min read</span>
             </p>
             <div className="prose mt-8 max-w-2xl">
               {insight.introduction.map((paragraph) => (
@@ -135,8 +148,35 @@ function InsightPage() {
       </section>
 
       <section className="site-width pb-20" aria-label="Article text">
+        <nav
+          aria-labelledby="article-contents-heading"
+          className="article-layout border-t border-border py-10"
+        >
+          <h2 id="article-contents-heading" className="eyebrow self-start">
+            In this article
+          </h2>
+          <ol className="list-none p-0">
+            {insight.sections.map((section, index) => (
+              <li key={section.title} className="border-b border-border first:border-t">
+                <a
+                  href={`#${sectionId(section.title)}`}
+                  className="grid min-h-12 grid-cols-[32px_minmax(0,1fr)] items-baseline py-3 text-sm hover:underline hover:underline-offset-4"
+                >
+                  <span className="text-xs tabular-nums text-muted-foreground">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{section.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
         {insight.sections.map((section) => (
-          <section key={section.title} className="article-layout border-t border-border py-10">
+          <section
+            key={section.title}
+            id={sectionId(section.title)}
+            className="article-layout border-t border-border py-10"
+          >
             <h2 className="font-editorial text-[30px] font-normal leading-tight">
               {section.title}
             </h2>
@@ -147,6 +187,11 @@ function InsightPage() {
             </div>
           </section>
         ))}
+        <ShareControls
+          label="Share this article"
+          title={insight.title}
+          url={pageUrl(`/insights/${insight.slug}`)}
+        />
       </section>
 
       {episode && (

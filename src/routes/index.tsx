@@ -1,14 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Eyebrow,
-  TextLink,
-  Pillars,
-  Principles,
-  Closing,
-} from "@/components/site/editorial";
+import { Eyebrow, TextLink, Pillars, Principles, Closing } from "@/components/site/editorial";
 import { InsightList } from "@/components/site/insight-list";
+import { LatestDialogues } from "@/components/site/latest-dialogues";
+import { latestEpisodes } from "@/lib/episodes";
 import { insights } from "@/lib/insights";
 import { pageHead, pageUrl, site } from "@/lib/site";
 import perspective from "@/assets/perspective.webp.asset.json";
@@ -102,6 +98,7 @@ function Index() {
           </div>
         </div>
       </section>
+      <LatestDialogues episodes={latestEpisodes(2)} />
       <section className="section site-width">
         <div className="story-grid">
           <div>

@@ -176,6 +176,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Ideafluence. All rights reserved.</span>
+          <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">
+            Privacy
+          </Link>
           <span>Independent thinking. Meaningful perspectives.</span>
         </div>
       </footer>

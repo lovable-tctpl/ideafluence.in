@@ -35,6 +35,12 @@
 - [x] Episode 002 official guest photograph added beside the introduction with caption; original appearance and proportions preserved.
 - [x] Episode 002 full video released using Sunil's official YouTube link on 24 December 2026.
 - [x] Episode 002 uses nine supplied Instagram shorts instead of teasers, in supplied order with new-tab links.
+- [x] Home "Latest Dialogues" section with both released episodes, newest first.
+- [x] Article: verified publication date, reading time, contents links and "Published by Ideafluence" line.
+- [x] Copy-link and sharing links on episode and article pages; footer-linked Privacy page.
+- [x] Episode 001 chapters from YouTube, labelled as automatic.
+- [ ] Transcripts for both episodes and Episode 002 chapters await reviewed files from Sunil.
+- [ ] Episode 001 companion article awaits approved text or its transcript.
 - [ ] Further episodes await approved editorial material.
 - [x] Verification: live sitemap, canonical addresses, full episode embed and Google Analytics measurement confirmed; home and Episode 001 each scored 100 SEO and 87 mobile performance in Lighthouse.
 - [ ] Deployment: confirm this update on ideafluence.in after the next GitHub publishing run.

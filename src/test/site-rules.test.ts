@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contactHref, pageHead, pageUrl, resolveTheme, site } from "@/lib/site";
+import { contactHref, pageHead, pageUrl, resolveTheme, shareLinks, site } from "@/lib/site";
 import { shouldTrackHost } from "@/lib/analytics";
 describe("Official social destinations", () => {
   it("uses the supplied LinkedIn company page", () =>
@@ -93,5 +93,17 @@ describe("page addresses for search engines", () => {
       property: "og:image",
       content: "https://ideafluence.in/__l5e/assets-v1/x/share.jpg",
     });
+  });
+});
+
+describe("sharing links", () => {
+  it("shares the page's public address and title through each service", () => {
+    const url = pageUrl("/insights/example");
+    const links = shareLinks("AI & nature", url);
+    expect(new URL(links[0]!.href).searchParams.get("url")).toBe(url);
+    expect(new URL(links[1]!.href).searchParams.get("text")).toBe(`AI & nature ${url}`);
+    expect(links[2]!.href).toBe(
+      "mailto:?subject=AI%20%26%20nature&body=https%3A%2F%2Fideafluence.in%2Finsights%2Fexample%2F",
+    );
   });
 });
