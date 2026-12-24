@@ -74,8 +74,20 @@ describe("Episode 002 release state", () => {
     expect(playableVideoId(secondEpisode.fullEpisode)).toBe("ZbWGjyjXPAI");
   });
 
-  it("keeps teasers unavailable until official links are supplied", () => {
+  it("uses the nine supplied Instagram shorts in order instead of YouTube teasers", () => {
     expect(secondEpisode.teasers).toEqual([]);
+    expect(secondEpisode.instagramShorts).toEqual([
+      "https://www.instagram.com/ideafluence2027/reel/DhUby0xqkXe/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUboNRKv8P/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUbfR9KoOO/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUazmnK6Qa/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUapbgKN74/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUaeXTqNFE/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUaKDbqh_S/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUZ-z2Kdp1/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUWtmcqz2w/",
+    ]);
+    expect(episode.instagramShorts).toBeUndefined();
   });
 
   it("connects the episode to its companion Insight", () => {

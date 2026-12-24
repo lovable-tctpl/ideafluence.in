@@ -34,6 +34,7 @@ export type Episode = {
   metaDescription: string;
   shareImage: string;
   teasers: EpisodeVideo[];
+  instagramShorts?: string[];
   fullEpisode: EpisodeVideo & { summary: string[] | null };
   themes: string[];
   relatedInsightSlug?: string;
@@ -142,6 +143,17 @@ export const episodes: Episode[] = [
       "Explore AI for environmental resilience with Dr. Surajit Lahiri in Ideafluence Dialogues Episode 002: environmental risk, early warnings and preventative action.",
     shareImage: environmentalShareImage.url,
     teasers: [],
+    instagramShorts: [
+      "https://www.instagram.com/ideafluence2027/reel/DhUby0xqkXe/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUboNRKv8P/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUbfR9KoOO/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUazmnK6Qa/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUapbgKN74/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUaeXTqNFE/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUaKDbqh_S/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUZ-z2Kdp1/",
+      "https://www.instagram.com/ideafluence2027/reel/DhUWtmcqz2w/",
+    ],
     fullEpisode: {
       title: "Harnessing AI for Environmental Resilience",
       description: "Watch our complete conversation with Dr. Surajit Lahiri.",

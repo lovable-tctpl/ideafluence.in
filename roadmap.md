@@ -32,7 +32,8 @@
 - [x] Episode 002 page prepared for Dr. Surajit Lahiri with an honest coming-soon release state.
 - [x] Episode 002 official guest photograph added beside the introduction with caption; original appearance and proportions preserved.
 - [x] Episode 002 full video released using Sunil's official YouTube link on 24 December 2026.
-- [ ] Episode 002 teasers await official YouTube links. Further episodes await approved editorial material.
+- [x] Episode 002 uses nine supplied Instagram shorts instead of teasers, in supplied order with new-tab links.
+- [ ] Further episodes await approved editorial material.
 - [x] Verification: live sitemap, canonical addresses, full episode embed and Google Analytics measurement confirmed; home and Episode 001 each scored 100 SEO and 87 mobile performance in Lighthouse.
 - [ ] Deployment: confirm this update on ideafluence.in after the next GitHub publishing run.
 - [ ] Playback: YouTube shows the automated test browser a bot-confirmation screen, so actual playback still needs one normal-browser check.

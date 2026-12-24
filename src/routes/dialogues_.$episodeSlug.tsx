@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Linkedin, User } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Instagram, Linkedin, User } from "lucide-react";
 import { ComingSoon, Eyebrow } from "@/components/site/editorial";
 import { EpisodeList } from "@/components/site/episode-list";
 import { TeaserCard, VideoFrame, YouTubeLink } from "@/components/site/episode-video";
@@ -119,6 +119,7 @@ function EpisodePage() {
   const { episode } = Route.useLoaderData();
   const { guest, fullEpisode } = episode;
   const fullEpisodeLive = playableVideoId(fullEpisode) !== null;
+  const instagramShorts = episode.instagramShorts ?? [];
   const otherEpisodes = episodes.filter((other) => other.slug !== episode.slug);
   return (
     <article>
@@ -193,12 +194,44 @@ function EpisodePage() {
       <section className="section site-width" aria-labelledby="teasers-heading">
         <Eyebrow>A preview of the conversation</Eyebrow>
         <h2 id="teasers-heading" className="section-title mt-6">
-          Episode Teasers
+          {instagramShorts.length > 0 ? "Episode Shorts" : "Episode Teasers"}
         </h2>
         <p className="section-intro max-w-xl">
           Explore some of the key questions and ideas from our conversation with {guest.name}.
         </p>
-        {episode.teasers.length > 0 ? (
+        {instagramShorts.length > 0 ? (
+          <>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Watch these short clips on Instagram. Each link opens in a new tab.
+            </p>
+            <ol className="mt-11 grid list-none gap-x-9 gap-y-6 p-0 md:grid-cols-2 lg:grid-cols-3">
+              {instagramShorts.map((url, index) => (
+                <li key={url} className="min-w-0 border-t border-border">
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex min-h-28 items-center justify-between gap-4 py-6 text-foreground hover:text-accent"
+                  >
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-2 text-[10px] font-semibold uppercase text-accent">
+                        <Instagram className="size-4 shrink-0" aria-hidden="true" /> Instagram
+                      </span>
+                      <span className="mt-3 block font-editorial text-2xl">
+                        Short {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="mt-3 block text-xs underline underline-offset-4">
+                        Watch on Instagram
+                      </span>
+                    </span>
+                    <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </>
+        ) : episode.teasers.length > 0 ? (
           <div className="mt-11 grid gap-x-9 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {episode.teasers.map((teaser, index) => (
               <TeaserCard key={teaser.title} video={teaser} index={index} />
