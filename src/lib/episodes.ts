@@ -133,7 +133,7 @@ export const episodes: Episode[] = [
         height: 1254,
       },
       biography: null,
-      linkedinUrl: null,
+      linkedinUrl: "https://www.linkedin.com/in/surajitlahiri-digitalleader/",
     },
     description: [
       "Exploring the intersection of technology and nature with Dr. Surajit Lahiri.",

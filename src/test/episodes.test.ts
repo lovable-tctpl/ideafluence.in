@@ -51,7 +51,9 @@ describe("Episode 002 release state", () => {
     expect(secondEpisode.number).toBe("002");
     expect(secondEpisode.guest.name).toBe("Dr. Surajit Lahiri");
     expect(secondEpisode.guest.biography).toBeNull();
-    expect(secondEpisode.guest.linkedinUrl).toBeNull();
+    expect(secondEpisode.guest.linkedinUrl).toBe(
+      "https://www.linkedin.com/in/surajitlahiri-digitalleader/",
+    );
     expect(secondEpisode.guest.photo).toMatchObject({
       alt: "Dr. Surajit Lahiri, guest on Ideafluence Dialogues Episode 002",
       width: 1254,
