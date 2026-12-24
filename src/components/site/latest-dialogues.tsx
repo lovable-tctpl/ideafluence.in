@@ -35,7 +35,7 @@ export function LatestDialogues({ episodes }: { episodes: Episode[] }) {
                     width={guest.photo.width}
                     height={guest.photo.height}
                     loading="lazy"
-                    className="h-auto w-full"
+                    className="aspect-square w-full object-cover object-top"
                   />
                 ) : (
                   <span className="aspect-square bg-muted" aria-hidden="true" />

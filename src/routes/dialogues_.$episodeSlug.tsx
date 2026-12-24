@@ -174,7 +174,7 @@ function EpisodePage() {
                 width={guest.photo.width}
                 height={guest.photo.height}
                 fetchPriority="high"
-                className="h-auto w-full"
+                className="aspect-square w-full object-cover object-top"
               />
               <figcaption className="mt-4 text-center text-[11px] font-semibold tracking-wide text-paper/70">
                 Our Guest | Episode {episode.number}
@@ -276,7 +276,7 @@ function EpisodePage() {
                 width={guest.photo.width}
                 height={guest.photo.height}
                 loading="lazy"
-                className="mb-8 h-auto w-40"
+                className="mb-8 aspect-square h-40 w-40 object-cover object-top"
               />
             ) : (
               <div

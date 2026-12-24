@@ -47,4 +47,4 @@ use the editor.
 - Canonical and share URLs use site.url (the ideafluence.in custom domain on GitHub Pages) with a trailing slash, matching the prerendered folder paths.
 - Generate the sitemap from route staticData decisions and the central episode and Insight lists; omit lastmod until authoritative page-specific timestamps exist, and verify the static XML before GitHub Pages upload.
 - Build every page head with pageHead/pageUrl from the site module so canonical and og:url stay self-referencing; pass a share image only as a 1200x630 pointer cropped from a picture that page shows, because unsized or unrelated images break link previews. verify-pages.ts fails the publication on a wrong canonical.
-- Guest photographs use intrinsic dimensions and bounded widths with automatic height in the episode introduction, preserving proportions without letting portraits dominate the content.
+- Guest photographs use identical square display frames with top-aligned cropping where needed; keep bounded widths and the original image files unchanged so portraits stay consistent without dominating the content.
