@@ -156,7 +156,7 @@ function EpisodePage() {
             <figure className="w-full max-w-[240px] justify-self-center md:max-w-[280px] lg:max-w-[320px]">
               <img
                 src={guest.photo.url}
-                srcSet={`${guest.photo.smallUrl} 480w, ${guest.photo.url} 864w`}
+                srcSet={`${guest.photo.smallUrl} 480w, ${guest.photo.url} ${guest.photo.width}w`}
                 sizes="(min-width: 1024px) 320px, (min-width: 768px) 280px, 240px"
                 alt={guest.photo.alt}
                 width={guest.photo.width}
@@ -226,7 +226,7 @@ function EpisodePage() {
             {guest.photo ? (
               <img
                 src={guest.photo.url}
-                srcSet={`${guest.photo.smallUrl} 480w, ${guest.photo.url} 864w`}
+                srcSet={`${guest.photo.smallUrl} 480w, ${guest.photo.url} ${guest.photo.width}w`}
                 sizes="160px"
                 alt={guest.photo.alt}
                 width={guest.photo.width}

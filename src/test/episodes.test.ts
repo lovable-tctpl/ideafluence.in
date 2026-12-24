@@ -47,14 +47,25 @@ describe("Episode 001 videos", () => {
 describe("Episode 002 release state", () => {
   const secondEpisode = findEpisode("episode-002-ai-for-environmental-resilience")!;
 
-  it("introduces the supplied guest without inventing media or a biography", () => {
+  it("introduces the supplied guest with his photograph and no invented biography", () => {
     expect(secondEpisode.number).toBe("002");
-    expect(secondEpisode.guest).toEqual({
-      name: "Dr. Surajit Lahiri",
-      photo: null,
-      biography: null,
-      linkedinUrl: null,
+    expect(secondEpisode.guest.name).toBe("Dr. Surajit Lahiri");
+    expect(secondEpisode.guest.biography).toBeNull();
+    expect(secondEpisode.guest.linkedinUrl).toBeNull();
+    expect(secondEpisode.guest.photo).toMatchObject({
+      alt: "Dr. Surajit Lahiri, guest on Ideafluence Dialogues Episode 002",
+      width: 1254,
+      height: 1254,
     });
+  });
+
+  it("offers a smaller copy of the supplied portrait for small displays", () => {
+    expect(secondEpisode.guest.photo?.url).toMatch(
+      /^\/__l5e\/assets-v1\/.+\/dr-surajit-lahiri-episode-002\.jpg$/,
+    );
+    expect(secondEpisode.guest.photo?.smallUrl).toMatch(
+      /^\/__l5e\/assets-v1\/.+\/dr-surajit-lahiri-episode-002-480\.jpg$/,
+    );
   });
 
   it("releases the full episode using the supplied YouTube link", () => {

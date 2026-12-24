@@ -7,6 +7,8 @@ import podcastLogo from "../assets/dialogues-podcast-512.webp.asset.json";
 import guestPhoto from "../assets/dr-siddhartha-pappala-episode-001.jpg.asset.json";
 import guestPhotoSmall from "../assets/dr-siddhartha-pappala-episode-001-480.jpg.asset.json";
 import environmentalShareImage from "../assets/environmental-resilience-share.jpg.asset.json";
+import surajitPhoto from "../assets/dr-surajit-lahiri-episode-002.jpg.asset.json";
+import surajitPhotoSmall from "../assets/dr-surajit-lahiri-episode-002-480.jpg.asset.json";
 
 export type VideoStatus = "public" | "pending";
 export type EpisodeVideo = {
@@ -122,7 +124,13 @@ export const episodes: Episode[] = [
     title: "Harnessing AI for Environmental Resilience",
     guest: {
       name: "Dr. Surajit Lahiri",
-      photo: null,
+      photo: {
+        url: surajitPhoto.url,
+        smallUrl: surajitPhotoSmall.url,
+        alt: "Dr. Surajit Lahiri, guest on Ideafluence Dialogues Episode 002",
+        width: 1254,
+        height: 1254,
+      },
       biography: null,
       linkedinUrl: null,
     },
