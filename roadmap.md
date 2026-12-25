@@ -41,7 +41,7 @@
 - [x] Episode 001 chapters from YouTube, labelled as automatic.
 - [ ] Transcripts for both episodes and Episode 002 chapters await reviewed files from Sunil.
 - [x] Episode 001 companion Insight added from Sunil’s supplied newsletter, with reciprocal episode links.
-- [ ] Banking article: KPMG affiliation awaits Sunil’s confirmation; omitted meanwhile.
+- [x] Banking article: Sunil confirmed the job title and employer should remain omitted.
 - [ ] Banking article: first-publication date awaits verified public deployment; not guessed.
 - [ ] Further episodes await approved editorial material.
 - [x] Verification: live sitemap, canonical addresses, full episode embed and Google Analytics measurement confirmed; home and Episode 001 each scored 100 SEO and 87 mobile performance in Lighthouse.
